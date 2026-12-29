@@ -1011,12 +1011,12 @@
                     <thead>
                     <tr>
                         <th scope="row">Item</th>
-                        <th style="min-width:110px; max-width:110px;">HS Code</th>
-                        <th style="min-width:90px; max-width:90px;">Sub Code</th>
-                        <th style="min-width:90px; max-width:90px;">Goods Code</th>
+                        <th style="min-width:160px;">HS Code</th>
+                        <th style="min-width:110px;">Sub Code</th>
+                        <th style="min-width:120px;">Goods Code</th>
                         <th style="min-width:220px; max-width:220px;">Description</th>
-                        <th style="min-width:160px; max-width:160px;">O. Country</th>
-                        <th style="min-width:90px; max-width:90px;">Origin Code</th>
+                        <th style="min-width:160px;">O. Country</th>
+                        <th style="min-width:120px;">Origin Code</th>
                         <th>No Package</th>
                         <th class="column-3">Package Unit</th>
                         <th>Qty</th>
@@ -1030,14 +1030,14 @@
                         <th>Import Duty</th>
                         <th>Excise Duty</th>
                         <th>Shipping Mark</th>
-                        <th style="min-width:80px; max-width:80px;">Container No</th>
-                        <th style="min-width:70px; max-width:70px;">LNo</th>
-                        <th style="min-width:100px; max-width:100px;">Control</th>
-                        <th style="min-width:60px; max-width:60px;">C</th>
-                        <th style="min-width:110px; max-width:110px;">Permit Type</th>
-                        <th style="min-width:110px; max-width:110px;">Permit No</th>
-                        <th style="min-width:100px; max-width:100px;">Permit Expiry</th>
-                        <th style="min-width:90px; max-width:90px;">Permit Issued By</th>
+                        <th style="min-width:130px;">Container No</th>
+                        <th style="min-width:70px;">LNo</th>
+                        <th style="min-width:110px;">Control</th>
+                        <th style="min-width:60px;">C</th>
+                        <th style="min-width:120px;">Permit Type</th>
+                        <th style="min-width:110px;">Permit No</th>
+                        <th style="min-width:130px;">Permit Expiry</th>
+                        <th style="min-width:150px;">Permit Issued By</th>
                         <th class="goods-move-col" title="Move"><i class="bi bi-arrows-move" aria-hidden="true"></i><span class="visually-hidden">Move</span></th>
                         <th class="goods-delete-col" title="Delete"><i class="bi bi-trash" aria-hidden="true"></i><span class="visually-hidden">Delete</span></th>
                     </tr>
@@ -2149,7 +2149,7 @@
                 hscodeLastSubCategory = h.subCategory;
             }
             var tr = document.createElement('tr');
-            [h.HSCode, h.Description, h.category, h.subCategory, h.Quantity, h.ImportDutyRate, h.ExciseDutyRate].forEach(function(val) {
+            [h.HSCode, h.Description, h.category, h.subCategory, h.quantity, h.importDutyRate, h.exciseDutyRate].forEach(function(val) {
                 var td = document.createElement('td');
                 td.textContent = val || '';
                 tr.appendChild(td);
@@ -2157,7 +2157,7 @@
             tr.style.cursor = 'pointer';
             tr.title = 'Double-click to select';
             tr.addEventListener('dblclick', function() {
-                selectHSCode(h.HSCode, h.Quantity, h.ImportDutyRate, h.ExciseDutyRate);
+                selectHSCode(h.HSCode, h.quantity, h.importDutyRate, h.exciseDutyRate);
             });
             tbody.appendChild(tr);
         });
@@ -2188,9 +2188,9 @@
         var importDutyEl = row.querySelector('.goodsImportDuty');
         var exciseDutyEl = row.querySelector('.goodsExciseDuty');
         if (unitEl) unitEl.value = (quantity || '').toUpperCase();
-        if (dutyEl) dutyEl.value = exciseRate;
-        if (importDutyEl) importDutyEl.value = importRate;
-        if (exciseDutyEl) exciseDutyEl.value = exciseRate;
+        if (dutyEl) dutyEl.value = exciseRate || '';
+        if (importDutyEl) importDutyEl.value = importRate || '';
+        if (exciseDutyEl) exciseDutyEl.value = exciseRate || '';
 
         bootstrap.Modal.getOrCreateInstance(document.getElementById('hscodem')).hide();
     }
