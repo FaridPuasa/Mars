@@ -1620,6 +1620,16 @@ app.get("/api/hscode/search", requireLogin, async (req, res) => {
   res.json({ results, hasMore: results.length === limit });
 });
 
+// backs the Port of Discharge lookup - unlocode_ports has ~110k rows (the real
+// UN/LOCODE port list), so this is searched on demand rather than ever sent whole.
+app.get("/api/unlocodeport/search", requireLogin, async (req, res) => {
+  const q = (req.query.q || "").trim();
+  const skip = Math.max(parseInt(req.query.skip, 10) || 0, 0);
+  const limit = 100;
+  const results = await db.searchUnlocodePorts({ search: q, skip, limit });
+  res.json({ results, hasMore: results.length === limit });
+});
+
 //UNLOCODE PORT LIST PAGE
 app.get("/unlocodeportlist", requireLogin, async (req, res) => {
   const requestedPage = Math.max(parseInt(req.query.page, 10) || 1, 1);

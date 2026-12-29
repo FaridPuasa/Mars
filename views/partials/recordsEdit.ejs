@@ -381,19 +381,32 @@
                       </div>
                       <div class="col-md-8">
                         <label class="form-label">Port of Entry <span class="text-danger">*</span></label>
-                        <input type="text" id="portOfEntry" name="portOfEntry" class="form-control" value="<%= declaration3.Transport.portOfEntry %>" ondblclick="openShipmentCode('portOfEntry', 'portOfEntryCode')" required/>
+                        <% var BRUNEI_STATIONS = ["BSB","BSP WHARF","BSP WHARF + LONG ROOM","CUSTOMS HEADQUARTERS","INTERNATIONAL AIRPORT (CARGO)","INTERNATIONAL AIRPORT (PASSENGER)","KUALA BELAIT POST OFFICE","KUALA BELAIT WHARF","KUALA LURAH","MAIL PROCESSING CENTRE","MUARA CONTAINER","MUARA GUARD HOUSE","MUARA PORT","MUARA POST OFFICE","PUTAT","SERASA FERRY TERMINAL","SERASA FERRY NEW TERMINAL","SERIA POST OFFICE","SUNGAI TUJOH","TEMBURONG LABU","TEMBURONG POST OFFICE","TEMBURONG WHARF (BANGAR)","TUTONG POST OFFICE"]; %>
+                        <% var portEntryMatchesKnown = BRUNEI_STATIONS.indexOf(declaration3.Transport.portOfEntry) !== -1; %>
+                        <select name="portOfEntry" id="portOfEntry" class="form-select" required onchange="autoCodePortEntry()">
+                            <option value=""></option>
+                            <% if (declaration3.Transport.portOfEntry && !portEntryMatchesKnown) { %>
+                              <option value="<%= declaration3.Transport.portOfEntry %>" selected><%= declaration3.Transport.portOfEntry %></option>
+                            <% } %>
+                            <% for (var ps=0; ps<BRUNEI_STATIONS.length; ps++) { %>
+                              <option value="<%= BRUNEI_STATIONS[ps] %>" <%= declaration3.Transport.portOfEntry===BRUNEI_STATIONS[ps] ? 'selected' : '' %>><%= BRUNEI_STATIONS[ps] %></option>
+                            <% } %>
+                        </select>
                       </div>
                       <div class="col-md-4">
                         <label class="form-label">Code</label>
-                        <input type="text" id="portOfEntryCode" name="portOfEntryCode" class="form-control" value="<%= declaration3.Transport.portOfEntryCode %>" required/>
+                        <input type="text" id="portOfEntryCode" name="portOfEntryCode" class="form-control" value="<%= declaration3.Transport.portOfEntryCode %>" placeholder="Auto-filled" readonly required/>
                       </div>
                       <div class="col-md-8">
                         <label class="form-label">Port of Discharge <span class="text-danger">*</span></label>
-                        <input type="text" id="portOfDischarge" name="portOfDischarge" class="form-control" value="<%= declaration3.Transport.portOfDischarge %>" ondblclick="openShipmentCode('portOfDischarge', 'portOfDischargeCode')" required/>
+                        <div class="input-group">
+                          <input type="text" id="portOfDischarge" name="portOfDischarge" class="form-control" value="<%= declaration3.Transport.portOfDischarge %>" ondblclick="openPortDischarge()" placeholder="Double-click to search..." required/>
+                          <button type="button" class="btn btn-outline-secondary" tabindex="-1" onclick="openPortDischarge()"><i class="bi bi-search"></i></button>
+                        </div>
                       </div>
                       <div class="col-md-4">
                         <label class="form-label">Code</label>
-                        <input type="text" id="portOfDischargeCode" name="portOfDischargeCode" class="form-control" value="<%= declaration3.Transport.portOfDischargeCode %>" required/>
+                        <input type="text" id="portOfDischargeCode" name="portOfDischargeCode" class="form-control" value="<%= declaration3.Transport.portOfDischargeCode %>" placeholder="Auto-filled" readonly required/>
                       </div>
                       <div class="col-md-8">
                         <label class="form-label">Place Release</label>
@@ -985,17 +998,25 @@
           <div class="card mars-card border-0 shadow-sm mb-3">
             <div class="mars-card-header">Goods</div>
             <div class="card-body">
+            <!-- suggestions for the Unit field - stays a free-typed input (not a locked dropdown)
+                 because HS Code selection auto-fills it from reference data that isn't a clean,
+                 fixed vocabulary (e.g. "kg", "2u", "m2") -->
+            <datalist id="goodsUnitOptions">
+                <option value="PCS"><option value="UNT"><option value="KGM"><option value="KG">
+                <option value="GRM"><option value="LTR"><option value="MTR"><option value="PRS">
+                <option value="DOZ"><option value="SET"><option value="BOX"><option value="CTN">
+            </datalist>
             <div class="table-responsive" style="max-height:600px;">
                 <table id="goodsTable" class="table table-striped table-bordered">
                     <thead>
                     <tr>
                         <th scope="row">Item</th>
-                        <th>HS Code</th>
-                        <th>Sub Code</th>
-                        <th>Goods Code</th>
+                        <th style="min-width:110px; max-width:110px;">HS Code</th>
+                        <th style="min-width:90px; max-width:90px;">Sub Code</th>
+                        <th style="min-width:90px; max-width:90px;">Goods Code</th>
                         <th style="min-width:220px; max-width:220px;">Description</th>
-                        <th>O. Country</th>
-                        <th>Origin Code</th>
+                        <th style="min-width:160px; max-width:160px;">O. Country</th>
+                        <th style="min-width:90px; max-width:90px;">Origin Code</th>
                         <th>No Package</th>
                         <th class="column-3">Package Unit</th>
                         <th>Qty</th>
@@ -1010,9 +1031,9 @@
                         <th>Excise Duty</th>
                         <th>Shipping Mark</th>
                         <th style="min-width:80px; max-width:80px;">Container No</th>
-                        <th>LNo</th>
-                        <th>Control</th>
-                        <th>C</th>
+                        <th style="min-width:70px; max-width:70px;">LNo</th>
+                        <th style="min-width:100px; max-width:100px;">Control</th>
+                        <th style="min-width:60px; max-width:60px;">C</th>
                         <th style="min-width:110px; max-width:110px;">Permit Type</th>
                         <th style="min-width:110px; max-width:110px;">Permit No</th>
                         <th style="min-width:100px; max-width:100px;">Permit Expiry</th>
@@ -1054,15 +1075,7 @@
                             </select>
                         </td>
                         <td><input type='text' class="form-control form-control-sm" name='goodsQuantity' size='1' value='<%= declaration3.Goods[j].goodsQuantity %>' required/></td>
-                        <td><select class="form-select form-select-sm goodsUnit" name='goodsUnit'>
-                            <% var knownGoodsUnits = ['PCS','UNT','KGM','KG','GRM','LTR','MTR','PRS','DOZ','SET','BOX','CTN']; %>
-                            <% if (declaration3.Goods[j].goodsUnit && knownGoodsUnits.indexOf(declaration3.Goods[j].goodsUnit) === -1) { %>
-                              <option value="<%= declaration3.Goods[j].goodsUnit %>" selected><%= declaration3.Goods[j].goodsUnit %></option>
-                            <% } %>
-                            <% for (var gu=0; gu<knownGoodsUnits.length; gu++) { %>
-                              <option value="<%= knownGoodsUnits[gu] %>" <%= declaration3.Goods[j].goodsUnit===knownGoodsUnits[gu] ? 'selected' : '' %>><%= knownGoodsUnits[gu] %></option>
-                            <% } %>
-                        </select></td>
+                        <td><input type='text' class="form-control form-control-sm goodsUnit" name='goodsUnit' size='1' list='goodsUnitOptions' value='<%= declaration3.Goods[j].goodsUnit %>'/></td>
                         <td><input type='text' class="form-control form-control-sm goodsWeight" name='goodsWeight' size='3' value='<%= declaration3.Goods[j].goodsWeight %>' required/></td>
                         <td><input type='text' class="form-control form-control-sm goodsAmount" name='goodsAmount' size='3' value='<%= declaration3.Goods[j].goodsAmount %>' onchange='calculateCif()' required/></td>
                         <td><input type='text' class="form-control form-control-sm goodsInvoiceNo" name='goodsInvoiceNo' value='<%= declaration3.Goods[j].goodsInvoiceNo %>' required/></td>
@@ -1136,48 +1149,6 @@
     <!-- Modal Ends -->
 
 
-    <!-- The Modal for countryCode -->
-    <div class="modal" id="countryShipmentm">
-        <div class="modal-dialog modal-xl">
-          <div class="modal-content">
-
-            <!-- Modal Header -->
-            <div class="modal-header">
-              <h4 class="modal-title">Country Shipment</h4>
-              <p id="shipmentCountryValue"></p>
-              <p id="shipmentCodeValue"></p>
-            </div>
-
-            <!-- Modal body -->
-            <div class="modal-body">
-              <input type="text" id="filterPortCode" class="form-control mb-2" placeholder="Search country or code..." title="Filter by country or code">
-            <div style="height: 500px; overflow:auto">
-              <table class="table table-striped" id="countryShipmentTable">
-                <tr>
-                    <th style="min-width:320px; padding:10px 16px;">Country</th>
-                    <th style="min-width:140px; padding:10px 16px;">Code</th>
-                </tr>
-                <!-- HERE -->
-                <% for (var j=0; j<port_code.length; j++) { %>
-                    <tr>
-                        <th scope="row" class="selectCountry" style="padding:10px 16px;" ondblclick="selectCountryCode(document.getElementsByClassName('selectCountry')[<%=j%>].innerHTML, document.getElementsByClassName('selectCountryCode')[<%=j%>].innerHTML)"><%= port_code[j].country %></th>
-                        <td class='selectCountryCode' style="padding:10px 16px;" ondblclick="selectCountryCode(document.getElementsByClassName('selectCountry')[<%=j%>].innerHTML, document.getElementsByClassName('selectCountryCode')[<%=j%>].innerHTML)"><%= port_code[j].port_code %></td>
-                    </tr>
-                <% } %>
-              </table>
-            </div>
-            </div>
-
-            <!-- Modal footer -->
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-
-          </div>
-        </div>
-    </div>
-    <!-- Modal Ends -->
-
     <!-- Hidden template: goods-row Country Origin options. Value is the alpha-2 code
          (not the country name) because that's what the XML export writes straight into
          <countryOrigin> - matching every accepted BDNSW sample (VN, IT, JP, CN...). -->
@@ -1230,6 +1201,46 @@
         </div>
     </div>
     <!-- Modal Ends -->
+
+    <!-- The Modal for Port of Discharge (UN/LOCODE search - ~110k rows, never sent whole) -->
+    <div class="modal" id="portDischargeModal">
+        <div class="modal-dialog modal-xl">
+          <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+              <h4 class="modal-title">Port of Discharge</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+            <div id="portDischargeScrollBody" style="height: 500px; overflow:auto">
+              <input type="text" id="filterPortDischarge" class="form-control mb-2" placeholder="Search port or country..." title="Search port">
+              <table class="table table-striped" id="portDischargeTable">
+                <thead>
+                <tr>
+                    <th>Port Name</th>
+                    <th>Country</th>
+                    <th>Code</th>
+                </tr>
+                </thead>
+                <tbody id="portDischargeResultsBody">
+                  <tr><td colspan="3" class="text-muted">Loading&hellip;</td></tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+
+          </div>
+        </div>
+    </div>
+    <!-- Modal Ends -->
+
     </div>
                 <div class="col-md-1"></div>
             </div>
@@ -1245,6 +1256,7 @@
     onload=autoCodePrevProcedure();
     onload=autoCodeDutiable();
     onload=autoCodeClearance();
+    onload=autoCodePortEntry();
     onload=autoShippingMark();
     onload=autoImporterIdReg();
     
@@ -1365,7 +1377,7 @@
         var x = document.getElementsByClassName("goodsSerialNoClass").length + 1;
         var addRow = document.querySelector("#goodsTable tbody");
         var tr = document.createElement('tr');
-        tr.innerHTML = "<th scope='row'><input type='text' class='goodsSerialNoClass form-control form-control-sm' name='goodsSerialNo' size='1' value="+x+" readonly/></th><td><div class='input-group input-group-sm'><input type='text' class='hsCode form-control form-control-sm' name='hsCode' ondblclick='openHSCode(this)' size='8' placeholder='Search...'/><button type='button' class='btn btn-outline-secondary' tabindex='-1' onclick='openHSCode(this.previousElementSibling)'><i class='bi bi-search'></i></button></div></td><td><input type='text' class='subCode form-control form-control-sm' name='subCode' size='8' value=''/></td><td><input type='text' class='goodsCode form-control form-control-sm' name='goodsCode' size='3' value=''/></td><td><input type='text' class='goodsDescription form-control form-control-sm' name='goodsDescription' size='100' value=''/></td><td><select class='countryOrigin form-select form-select-sm' name='countryOrigin' onchange='fillGoodsCountryCode(this)'></select></td><td><input type='text' class='countryCode form-control form-control-sm' name='countryCode' size='3' readonly/></td><td><input type='text' class='form-control form-control-sm' name='goodsPackageNo' size='1' value=''/></td><td><select class='goodsPackageUnit form-select form-select-sm' name='goodsPackageUnit'><option value='CTN'>CTN</option><option value='CAS'>CAS</option><option value='PCS'>PCS</option><option value='UNT'>UNT</option><option value='BTL'>BTL</option><option value='LOT'>LOT</option><option value='SET'>SET</option></select></td><td><input type='text' class='goodsQuantity form-control form-control-sm' name='goodsQuantity' size='1' required/></td><td><select class='goodsUnit form-select form-select-sm' name='goodsUnit'><option value='PCS'>PCS</option><option value='UNT'>UNT</option><option value='KGM'>KGM</option><option value='KG'>KG</option><option value='GRM'>GRM</option><option value='LTR'>LTR</option><option value='MTR'>MTR</option><option value='PRS'>PRS</option><option value='DOZ'>DOZ</option><option value='SET'>SET</option><option value='BOX'>BOX</option><option value='CTN'>CTN</option></select></td><td><input type='text' class='goodsWeight form-control form-control-sm' name='goodsWeight' size='3' required/></td><td><input type='text' class='goodsAmount form-control form-control-sm' name='goodsAmount' size='3' required/></td><td><input type='text' class='goodsInvoiceNo form-control form-control-sm' name='goodsInvoiceNo' required/></td><td><input type='text' class='goodsCif form-control form-control-sm' name='goodsCIF' size='1' value='' oninput='calculateDuty()'/></td><td><input type='text' class='goodsDuty form-control form-control-sm' name='goodsDuty' size='1' value='' oninput='calculateDuty()'/></td><td><input type='text' class='goodsDutyAmount form-control form-control-sm' name='goodsDutyAmount' size='1' value=''/></td><td><input type='text' class='goodsImportDuty form-control form-control-sm' name='goodsImportDuty' size='1' value=''/></td><td><input type='text' class='goodsExciseDuty form-control form-control-sm' name='goodsExciseDuty' size='1' value=''/></td><td><input type='text' class='goodsShippingMark form-control form-control-sm' name='goodsShippingMark' value='' required/></td><td><input type='text' class='goodsContainerNo form-control form-control-sm' name='goodsContainerNo' size='1' value=''/></td><td><input type='text' class='goodsLNo form-control form-control-sm' name='goodsLNo' size='1' value=''/></td><td><input type='text' class='goodsControl form-control form-control-sm' name='goodsControl' value=''/></td><td><input type='text' class='goodsC form-control form-control-sm' name='goodsC' size='3' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitApplicationType' placeholder='e.g. Electronic' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitNo' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitExpiryDate' placeholder='YYYY-MM-DD' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitIssuedBy' value=''/></td><td class='goods-move-col'><span class='goods-drag-handle' draggable='true' ondragstart='goodsDragStart(event)' ondragend='goodsDragEnd(event)' title='Drag to reorder'><i class='bi bi-grip-vertical'></i></span></td><td class='goods-delete-col'><button type='button' class='btn btn-sm btn-danger' onclick='confirmDeleteGoodsRow(this)' title='Delete this goods row'><i class='bi bi-trash'></i></button></td>";
+        tr.innerHTML = "<th scope='row'><input type='text' class='goodsSerialNoClass form-control form-control-sm' name='goodsSerialNo' size='1' value="+x+" readonly/></th><td><div class='input-group input-group-sm'><input type='text' class='hsCode form-control form-control-sm' name='hsCode' ondblclick='openHSCode(this)' size='8' placeholder='Search...'/><button type='button' class='btn btn-outline-secondary' tabindex='-1' onclick='openHSCode(this.previousElementSibling)'><i class='bi bi-search'></i></button></div></td><td><input type='text' class='subCode form-control form-control-sm' name='subCode' size='8' value=''/></td><td><input type='text' class='goodsCode form-control form-control-sm' name='goodsCode' size='3' value=''/></td><td><input type='text' class='goodsDescription form-control form-control-sm' name='goodsDescription' size='100' value=''/></td><td><select class='countryOrigin form-select form-select-sm' name='countryOrigin' onchange='fillGoodsCountryCode(this)'></select></td><td><input type='text' class='countryCode form-control form-control-sm' name='countryCode' size='3' readonly/></td><td><input type='text' class='form-control form-control-sm' name='goodsPackageNo' size='1' value=''/></td><td><select class='goodsPackageUnit form-select form-select-sm' name='goodsPackageUnit'><option value='CTN'>CTN</option><option value='CAS'>CAS</option><option value='PCS'>PCS</option><option value='UNT'>UNT</option><option value='BTL'>BTL</option><option value='LOT'>LOT</option><option value='SET'>SET</option></select></td><td><input type='text' class='goodsQuantity form-control form-control-sm' name='goodsQuantity' size='1' required/></td><td><input type='text' class='goodsUnit form-control form-control-sm' name='goodsUnit' size='1' list='goodsUnitOptions' value=''/></td><td><input type='text' class='goodsWeight form-control form-control-sm' name='goodsWeight' size='3' required/></td><td><input type='text' class='goodsAmount form-control form-control-sm' name='goodsAmount' size='3' required/></td><td><input type='text' class='goodsInvoiceNo form-control form-control-sm' name='goodsInvoiceNo' required/></td><td><input type='text' class='goodsCif form-control form-control-sm' name='goodsCIF' size='1' value='' oninput='calculateDuty()'/></td><td><input type='text' class='goodsDuty form-control form-control-sm' name='goodsDuty' size='1' value='' oninput='calculateDuty()'/></td><td><input type='text' class='goodsDutyAmount form-control form-control-sm' name='goodsDutyAmount' size='1' value=''/></td><td><input type='text' class='goodsImportDuty form-control form-control-sm' name='goodsImportDuty' size='1' value=''/></td><td><input type='text' class='goodsExciseDuty form-control form-control-sm' name='goodsExciseDuty' size='1' value=''/></td><td><input type='text' class='goodsShippingMark form-control form-control-sm' name='goodsShippingMark' value='' required/></td><td><input type='text' class='goodsContainerNo form-control form-control-sm' name='goodsContainerNo' size='1' value=''/></td><td><input type='text' class='goodsLNo form-control form-control-sm' name='goodsLNo' size='1' value=''/></td><td><input type='text' class='goodsControl form-control form-control-sm' name='goodsControl' value=''/></td><td><input type='text' class='goodsC form-control form-control-sm' name='goodsC' size='3' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitApplicationType' placeholder='e.g. Electronic' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitNo' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitExpiryDate' placeholder='YYYY-MM-DD' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitIssuedBy' value=''/></td><td class='goods-move-col'><span class='goods-drag-handle' draggable='true' ondragstart='goodsDragStart(event)' ondragend='goodsDragEnd(event)' title='Drag to reorder'><i class='bi bi-grip-vertical'></i></span></td><td class='goods-delete-col'><button type='button' class='btn btn-sm btn-danger' onclick='confirmDeleteGoodsRow(this)' title='Delete this goods row'><i class='bi bi-trash'></i></button></td>";
 
         addRow.appendChild(tr);
 
@@ -1774,6 +1786,44 @@
         }
     }
 
+    //Port of Entry uses the same Brunei station codes as Clearance Station -
+    //confirmed against the accepted BDNSW samples (airport cargo = 601, Muara Port = 605).
+    var BRUNEI_STATION_CODES = {
+        "BSB": "611",
+        "BSP WHARF": "603",
+        "BSP WHARF + LONG ROOM": "611",
+        "CUSTOMS HEADQUARTERS": "600",
+        "INTERNATIONAL AIRPORT (CARGO)": "601",
+        "INTERNATIONAL AIRPORT (PASSENGER)": "609",
+        "KUALA BELAIT POST OFFICE": "622",
+        "KUALA BELAIT WHARF": "602",
+        "KUALA LURAH": "631",
+        "MAIL PROCESSING CENTRE": "621",
+        "MUARA CONTAINER": "616",
+        "MUARA GUARD HOUSE": "617",
+        "MUARA PORT": "605",
+        "MUARA POST OFFICE": "615",
+        "PUTAT": "620",
+        "SERASA FERRY TERMINAL": "608",
+        "SERASA FERRY NEW TERMINAL": "618",
+        "SERIA POST OFFICE": "623",
+        "SUNGAI TUJOH": "612",
+        "TEMBURONG LABU": "634",
+        "TEMBURONG POST OFFICE": "614",
+        "TEMBURONG WHARF (BANGAR)": "604",
+        "TUTONG POST OFFICE": "607"
+    };
+
+    function autoCodePortEntry() {
+        var selected = document.getElementById("portOfEntry").value;
+        //only overwrite when the selection is a known station - otherwise leave the
+        //existing code alone (matters on Edit, where a legacy value that doesn't match
+        //this list verbatim must keep its already-saved code, not get silently blanked)
+        if (BRUNEI_STATION_CODES.hasOwnProperty(selected)) {
+            document.getElementById("portOfEntryCode").value = BRUNEI_STATION_CODES[selected];
+        }
+    }
+
     function autoImporterIdReg() {
         var importerTRDR1 = document.getElementById('importerTRDR1');
         var importerTRDR2 = document.getElementById('importerTRDR2');
@@ -2006,30 +2056,6 @@
         document.getElementById('agentPostal').value = opt.dataset.postal || '';
     }
 
-    //CountryCode Modal and filtering system.
-    
-    function openShipmentCode(theID, codeID){
-        document.getElementById('shipmentCountryValue').innerHTML = theID;
-        document.getElementById('shipmentCodeValue').innerHTML = codeID;
-        document.getElementById('filterPortCode').value = '';
-        filterPortCode('');
-        bootstrap.Modal.getOrCreateInstance(document.getElementById('countryShipmentm')).show();
-    }
-
-    function filterPortCode(q) {
-        var needle = q.trim().toLowerCase();
-        var rows = document.getElementById('countryShipmentTable').getElementsByTagName('tr');
-        // skip the header row
-        for (var i = 1; i < rows.length; i++) {
-            var text = rows[i].textContent.toLowerCase();
-            rows[i].style.display = (needle === '' || text.indexOf(needle) !== -1) ? '' : 'none';
-        }
-    }
-
-    document.getElementById('filterPortCode').addEventListener('input', function() {
-        filterPortCode(this.value);
-    });
-
     function fillCountryCode(selectEl, codeFieldId) {
         var opt = selectEl.options[selectEl.selectedIndex];
         document.getElementById(codeFieldId).value = opt ? (opt.dataset.code || '') : '';
@@ -2040,16 +2066,6 @@
     function fillGoodsCountryCode(selectEl) {
         var codeInput = selectEl.closest('td').nextElementSibling.querySelector('.countryCode');
         if (codeInput) codeInput.value = selectEl.value;
-    }
-
-    function selectCountryCode(selectCountry, selectCode){
-        var selectedIDcountry = document.getElementById('shipmentCountryValue').innerHTML;
-        var selectedIDcode = document.getElementById('shipmentCodeValue').innerHTML;
-
-        document.getElementById(selectedIDcountry).value = selectCountry;
-        document.getElementById(selectedIDcode).value = selectCode;
-
-        bootstrap.Modal.getOrCreateInstance(document.getElementById('countryShipmentm')).hide();
     }
 
     //HSCode Modal and search system.
@@ -2179,5 +2195,90 @@
         bootstrap.Modal.getOrCreateInstance(document.getElementById('hscodem')).hide();
     }
 
+    //Port of Discharge modal and search system (same pattern as HS Code, over ~110k UN/LOCODE rows).
+        var portDischargeSearchTimeout = null;
+        var portDischargeQuery = '';
+        var portDischargeSkip = 0;
+        var portDischargeLoading = false;
+        var portDischargeHasMore = true;
+
+    function openPortDischarge(){
+        document.getElementById('filterPortDischarge').value = '';
+        resetPortDischargeResults('');
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('portDischargeModal')).show();
+    }
+
+    function resetPortDischargeResults(q) {
+        portDischargeQuery = q;
+        portDischargeSkip = 0;
+        portDischargeHasMore = true;
+        document.getElementById('portDischargeResultsBody').innerHTML = '<tr><td colspan="3" class="text-muted">Loading&hellip;</td></tr>';
+        loadMorePortDischargeResults(true);
+    }
+
+    function loadMorePortDischargeResults(isFirstLoad) {
+        if (portDischargeLoading || !portDischargeHasMore) return;
+        portDischargeLoading = true;
+        fetch('/api/unlocodeport/search?q=' + encodeURIComponent(portDischargeQuery) + '&skip=' + portDischargeSkip)
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                portDischargeLoading = false;
+                portDischargeHasMore = data.hasMore;
+                portDischargeSkip += data.results.length;
+                if (isFirstLoad) document.getElementById('portDischargeResultsBody').innerHTML = '';
+                appendPortDischargeResults(data.results);
+            });
+    }
+
+    function appendPortDischargeResults(results) {
+        var tbody = document.getElementById('portDischargeResultsBody');
+        if (!results.length) {
+            if (!tbody.children.length) {
+                var emptyRow = document.createElement('tr');
+                var emptyCell = document.createElement('td');
+                emptyCell.colSpan = 3;
+                emptyCell.className = 'text-muted';
+                emptyCell.textContent = 'No results';
+                emptyRow.appendChild(emptyCell);
+                tbody.appendChild(emptyRow);
+            }
+            return;
+        }
+        results.forEach(function(p) {
+            var code = (p.Country || '') + (p.Location || '');
+            var tr = document.createElement('tr');
+            [p.Name, p.Country, code].forEach(function(val) {
+                var td = document.createElement('td');
+                td.textContent = val || '';
+                tr.appendChild(td);
+            });
+            tr.style.cursor = 'pointer';
+            tr.title = 'Double-click to select';
+            tr.addEventListener('dblclick', function() {
+                selectPortDischarge(p.Name, code);
+            });
+            tbody.appendChild(tr);
+        });
+    }
+
+    document.getElementById('filterPortDischarge').addEventListener('input', function() {
+        var q = this.value;
+        clearTimeout(portDischargeSearchTimeout);
+        portDischargeSearchTimeout = setTimeout(function() {
+            resetPortDischargeResults(q);
+        }, 250);
+    });
+
+    document.getElementById('portDischargeScrollBody').addEventListener('scroll', function() {
+        if (this.scrollTop + this.clientHeight >= this.scrollHeight - 100) {
+            loadMorePortDischargeResults(false);
+        }
+    });
+
+    function selectPortDischarge(name, code){
+        document.getElementById('portOfDischarge').value = name;
+        document.getElementById('portOfDischargeCode').value = code;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('portDischargeModal')).hide();
+    }
 
 </script>

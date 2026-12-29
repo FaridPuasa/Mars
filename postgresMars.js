@@ -287,6 +287,16 @@ async function findUnlocodePortsPage({ search, page, pageSize }) {
     return { unlocode_port_list: rows.map(toApiUnlocodePort), totalCount, totalPages, currentPage };
 }
 
+async function searchUnlocodePorts({ search, skip, limit }) {
+    const where = search
+        ? { OR: [{ name: { contains: search, mode: 'insensitive' } }, { country: { contains: search, mode: 'insensitive' } }, { location: { contains: search, mode: 'insensitive' } }] }
+        : {};
+    const rows = await prisma.marsUnlocodePort.findMany({
+        where, orderBy: { name: 'asc' }, skip, take: limit,
+    });
+    return rows.map(toApiUnlocodePort);
+}
+
 async function createUnlocodePort(data) {
     const row = await prisma.marsUnlocodePort.create({
         data: { mongoId: generateMongoIdShape(), country: data.Country, location: data.Location, name: data.Name },
@@ -316,6 +326,6 @@ module.exports = {
     findAllConsignees, findAllConsigneesUnpaginated, findConsigneeByName, createConsignee, updateConsignee, upsertConsigneeByName, deleteConsignee,
     findAllPortCodes, findAllCountryCodes, findCountryCodeByNameContains,
     findHsCodesPage, searchHsCodes,
-    findUnlocodePortsPage, createUnlocodePort, updateUnlocodePort, deleteUnlocodePort,
+    findUnlocodePortsPage, searchUnlocodePorts, createUnlocodePort, updateUnlocodePort, deleteUnlocodePort,
     generateMongoIdShape,
 };
