@@ -96,9 +96,11 @@ const renderSingleWindowList = async (req, res) => {
     invoiceNo, importer, vessel, country, agent, dateFrom, dateTo,
     postedBy: mine === "1" ? req.user.email : undefined,
   });
+  const iso_countrycodes = await db.findAllCountryCodes();
   res.render("bdnsw.ejs", {
     user: user,
     declaration3: declaration3,
+    iso_countrycodes: iso_countrycodes,
     filters: { invoiceNo: invoiceNo || "", importer: importer || "", vessel: vessel || "", country: country || "", agent: agent || "", dateFrom: dateFrom || "", dateTo: dateTo || "", mine: mine || "" }
   })
 };

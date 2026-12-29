@@ -6,6 +6,14 @@
     if (!m) return dateStr;
     return m[3] + '.' + m[2] + '.' + m[1];
   }
+
+  // Goods.countryOrigin stores the alpha-2 code (what the XML export needs),
+  // so look the name back up here for a readable "Name (CODE)" display.
+  function countryNameFromCode(code) {
+    if (!code) return '';
+    var match = (iso_countrycodes || []).find(function(c) { return c.alpha2 === code; });
+    return match ? match.name : code;
+  }
 %>
 <div class="container-fluid py-4" style="max-width: 1400px;">
   <div class="d-flex justify-content-between align-items-center mb-3">
@@ -173,7 +181,7 @@
                       <td><%= g.goodsSerialNo %></td>
                       <td><%= g.hsCode %></td>
                       <td><%= g.goodsDescription %></td>
-                      <td><%= g.countryOrigin %> (<%= g.countryCode %>)</td>
+                      <td><%= countryNameFromCode(g.countryOrigin) %> (<%= g.countryOrigin %>)</td>
                       <td><%= g.goodsPackageNo %> <%= g.goodsPackageUnit %></td>
                       <td><%= g.goodsQuantity %></td>
                       <td><%= g.goodsUnit %></td>
