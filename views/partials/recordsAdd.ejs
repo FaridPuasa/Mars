@@ -620,6 +620,13 @@
                         </div>
                       </div>
                     </div>
+                </div>
+            </div>
+            <!-- its own full-width row, so it's never left stranded beside an empty
+                 column when Temporary Import/Transit/Security Deposit are hidden (the
+                 overwhelming common case) -->
+            <div class="row">
+                <div class="col-12">
 
                     <div class="card mars-card border-0 shadow-sm mb-3">
                       <div class="mars-card-header">Goods Charges</div>
@@ -636,9 +643,9 @@
                                     <option value="TN">TN</option>
                             </select>
                           </div>
-                          <div class="col-md-5 d-flex align-items-end">
+                          <div class="col-md-5 d-flex align-items-end gap-2">
                                 <!-- Button trigger modal -->
-                                <button type="button" class="btn btn-outline-secondary" onclick="getOutsideValue()" data-bs-toggle="modal" data-bs-target="#invoices">
+                                <button type="button" class="btn btn-mars" onclick="getOutsideValue()" data-bs-toggle="modal" data-bs-target="#invoices">
                                     Invoices
                                 </button>
 
@@ -708,7 +715,7 @@
                                 </div>
 
                                 <!-- Button trigger modal -->
-                                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#containersModal">
+                                <button type="button" class="btn btn-mars" data-bs-toggle="modal" data-bs-target="#containersModal">
                                     Container Details
                                 </button>
 
@@ -866,7 +873,7 @@
                           </div>
                           <div class="col-md-4 d-flex align-items-end">
                                 <!-- Button trigger modal -->
-                                <button type="button" class="btn btn-outline-secondary" onclick="openRemarks()" data-bs-toggle="modal" data-bs-target="#remarksModal">
+                                <button type="button" class="btn btn-mars" onclick="openRemarks()" data-bs-toggle="modal" data-bs-target="#remarksModal">
                                     Remarks
                                 </button>
 
