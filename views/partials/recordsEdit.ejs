@@ -250,8 +250,13 @@
                         <input type="text" id="regTraderCoyRegNo" name="regTraderCoyRegNo" class="form-control" value="<%= declaration3.Importer.regTraderCoyRegNo %>"/>
                       </div>
                       <div class="col-md-6" id="importerINDV2" style="display:none">
-                        <label class="form-label" id="importerINDV1">IC/PP <span class="text-danger">*</span></label>
+                        <label class="form-label" id="importerINDV1">ID No. (IC/PP) <span class="text-danger">*</span></label>
                         <input type="text" id="importerRegistration" name="importerRegistration" class="form-control mb-2" value="<%= declaration3.Importer.importerRegistration %>"/>
+                        <label class="form-label">ID Type</label>
+                        <select id="importerIdType" name="importerIdType" class="form-select mb-2">
+                            <option value="IC" <%= declaration3.Importer.importerIdType !== 'PP' ? 'selected' : '' %>>IC</option>
+                            <option value="PP" <%= declaration3.Importer.importerIdType === 'PP' ? 'selected' : '' %>>PP (Passport)</option>
+                        </select>
                         <label class="form-label">IC Color</label>
                         <input type="text" id="importerICColor" name="importerICColor" class="form-control" value="<%= declaration3.Importer.importerICColor %>"/>
                       </div>

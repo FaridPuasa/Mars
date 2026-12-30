@@ -98,6 +98,7 @@ model MarsDeclaration {
   importerAddress      String? @map("importer_address")
   regTraderCoyRegNo    String? @map("reg_trader_coy_reg_no")
   importerRegistration String? @map("importer_registration")
+  importerIdType       String? @map("importer_id_type")
   importerICColor      String? @map("importer_ic_color")
   importerPhone        String? @map("importer_phone")
   importerPostal       String? @map("importer_postal")

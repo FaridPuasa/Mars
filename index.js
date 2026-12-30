@@ -247,6 +247,7 @@ app.post("/declaration3", requireLogin, async (req, res) => {
     importerName,
     importerAddress,
     importerRegistration,
+    importerIdType,
     importerICColor,
     importerPhone,
     importerPostal,
@@ -571,6 +572,7 @@ app.post("/declaration3", requireLogin, async (req, res) => {
       importerName,
       importerAddress,
       importerRegistration,
+      importerIdType,
       importerICColor,
       importerPhone,
       importerPostal,
@@ -759,6 +761,7 @@ app.post("/recordsEdit", requireLogin, async (req, res) => {
     importerName,
     importerAddress,
     importerRegistration,
+    importerIdType,
     importerICColor,
     importerPhone,
     importerPostal,
@@ -1083,6 +1086,7 @@ app.post("/recordsEdit", requireLogin, async (req, res) => {
         importerAddress : importerAddress,
         regTraderCoyRegNo : regTraderCoyRegNo,
         importerRegistration : importerRegistration,
+        importerIdType : importerIdType,
         importerICColor : importerICColor,
         importerPhone : importerPhone,
         importerPostal : importerPostal,
@@ -1324,7 +1328,7 @@ app.get("/downloadXML/:id/:invoice", requireLogin, async (req, res) => {
         .ele('regTraderCoyRegNo').txt(declaration3.Importer.regTraderCoyRegNo).up()
 
         .ele('individualTraderICNo').txt(declaration3.Importer.importerRegistration).up()
-        .ele('individualTraderIDType').txt('IC').up()
+        .ele('individualTraderIDType').txt(declaration3.Importer.importerIdType || 'IC').up()
         .ele('individualTraderICColour').txt(declaration3.Importer.importerICColor).up()
         .ele('individualAddress').txt(declaration3.Importer.importerAddress).up()
         .ele('traderName').txt(declaration3.Importer.importerName).up()
@@ -1427,7 +1431,7 @@ app.get("/downloadXML/:id/:invoice", requireLogin, async (req, res) => {
         .com(' Party Details ')
         .ele('traderType').txt(declaration3.Importer.importerType).up()
         .ele('individualTraderICNo').txt(declaration3.Importer.importerRegistration).up()
-        .ele('individualTraderIDType').txt('IC').up()
+        .ele('individualTraderIDType').txt(declaration3.Importer.importerIdType || 'IC').up()
         .ele('individualTraderICColour').txt(declaration3.Importer.importerICColor).up()
         .ele('individualAddress').txt(declaration3.Importer.importerAddress).up()
         .ele('traderName').txt(declaration3.Importer.importerName).up()
