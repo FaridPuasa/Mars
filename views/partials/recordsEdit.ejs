@@ -665,7 +665,7 @@
                                             <tbody>
                                             <% for (var j=0; j<declaration3.Invoice.length; j++) { %>
                                                 <tr>
-                                                    <td><input type='text' class="form-control form-control-sm invoiceNo" name='invoiceNo' value="<%= declaration3.Invoice[j].invoiceNo %>"/></td>
+                                                    <td><input type='text' class="form-control form-control-sm invoiceNo" name='invoiceNo' value="<%= declaration3.Invoice[j].invoiceNo %>" oninput="syncGoodsInvoiceNo()"/></td>
                                                     <td><input type='date' class="form-control form-control-sm" name='invoiceDate' value='<%= declaration3.Invoice[j].invoiceDate %>'/></td>
                                                     <td><input type='text' class="form-control form-control-sm invoiceTerm" name='invoiceTerm' value='<%= declaration3.Invoice[j].invoiceTerm %>' readonly/></td>
                                                     <td><input type='text' class="form-control form-control-sm invoiceCCY" name='invoiceCCY' value='<%= declaration3.Invoice[j].invoiceCCY %>' readonly/></td>
@@ -1005,6 +1005,8 @@
                 <option value="GRM"><option value="LTR"><option value="MTR"><option value="PRS">
                 <option value="DOZ"><option value="SET"><option value="BOX"><option value="CTN">
             </datalist>
+            <!-- suggestions for Invoice No - refreshed from the Invoice section's own numbers -->
+            <datalist id="goodsInvoiceNoOptions"></datalist>
             <div class="table-responsive" style="max-height:600px;">
                 <table id="goodsTable" class="table table-striped table-bordered">
                     <thead>
@@ -1074,7 +1076,7 @@
                         <td><input type='text' class="form-control form-control-sm" name='goodsDescription' size='100' value='<%= declaration3.Goods[j].goodsDescription %>'/></td>
                         <td><input type='text' class="form-control form-control-sm" name='goodsCode' size='3' value='<%= declaration3.Goods[j].goodsCode %>'/></td>
                         <td><input type='text' class="form-control form-control-sm goodsUnit" name='goodsUnit' size='1' list='goodsUnitOptions' value='<%= declaration3.Goods[j].goodsUnit %>'/></td>
-                        <td><input type='text' class="form-control form-control-sm" name='goodsQuantity' size='1' value='<%= declaration3.Goods[j].goodsQuantity %>' required/></td>
+                        <td><input type='text' class="form-control form-control-sm" name='goodsQuantity' size='1' value='<%= declaration3.Goods[j].goodsQuantity %>' oninput='syncGoodsPackageNo(this)' required/></td>
                         <td><input type='text' class="form-control form-control-sm goodsWeight" name='goodsWeight' size='3' value='<%= declaration3.Goods[j].goodsWeight %>' required/></td>
                         <td><input type='text' class="form-control form-control-sm goodsAmount" name='goodsAmount' size='3' value='<%= declaration3.Goods[j].goodsAmount %>' onchange='calculateCif()' required/></td>
                         <td><input type='text' class="form-control form-control-sm goodsCif" name='goodsCIF' size='2' value='<%= declaration3.Goods[j].goodsCIF %>' readonly/></td>
@@ -1083,7 +1085,7 @@
                         <td><input type='text' class="form-control form-control-sm" name='goodsLNo' size='1' value='<%= declaration3.Goods[j].goodsLNo %>'/></td>
                         <td><input type='text' class="form-control form-control-sm goodsShippingMark" name='goodsShippingMark' value='<%= declaration3.Goods[j].goodsShippingMark %>'/></td>
                         <td><input type='text' class="form-control form-control-sm goodsContainerNo" name='goodsContainerNo' size='1' value='<%= declaration3.Goods[j].goodsContainerNo %>'/></td>
-                        <td><input type='text' class="form-control form-control-sm goodsInvoiceNo" name='goodsInvoiceNo' value='<%= declaration3.Goods[j].goodsInvoiceNo %>' required/></td>
+                        <td><input type='text' class="form-control form-control-sm goodsInvoiceNo" name='goodsInvoiceNo' list='goodsInvoiceNoOptions' value='<%= declaration3.Goods[j].goodsInvoiceNo %>' required/></td>
                         <td><input type='text' class="form-control form-control-sm goodsControl" name='goodsControl' value='<%= declaration3.Goods[j].goodsControl %>'/></td>
                         <td><input type='text' class="form-control form-control-sm goodsImportDuty" name='goodsImportDuty' size='1' value='<%= declaration3.Goods[j].goodsImportDuty %>'/></td>
                         <td><input type='text' class="form-control form-control-sm goodsExciseDuty" name='goodsExciseDuty' size='1' value='<%= declaration3.Goods[j].goodsExciseDuty %>'/></td>
@@ -1255,6 +1257,7 @@
     onload=autoCodePortEntry();
     onload=autoShippingMark();
     onload=autoImporterIdReg();
+    onload=syncGoodsInvoiceNo();
     
     window.addEventListener('keydown',function(e){if(e.keyIdentifier=='U+000A'||e.keyIdentifier=='Enter'||e.keyCode==13){if(e.target.nodeName=='INPUT'&&e.target.type=='text'){e.preventDefault();return false;}}},true);
 
@@ -1373,7 +1376,7 @@
         var x = document.getElementsByClassName("goodsSerialNoClass").length + 1;
         var addRow = document.querySelector("#goodsTable tbody");
         var tr = document.createElement('tr');
-        tr.innerHTML = "<th scope='row'><input type='text' class='goodsSerialNoClass form-control form-control-sm' name='goodsSerialNo' size='1' value="+x+" readonly/></th><td><input type='text' class='form-control form-control-sm' name='goodsPackageNo' size='1' value=''/></td><td><select class='goodsPackageUnit form-select form-select-sm' name='goodsPackageUnit'><option value='CTN'>CTN</option><option value='CAS'>CAS</option><option value='PCS'>PCS</option><option value='UNT'>UNT</option><option value='BTL'>BTL</option><option value='LOT'>LOT</option><option value='SET'>SET</option></select></td><td><select class='countryOrigin form-select form-select-sm' name='countryOrigin' onchange='fillGoodsCountryCode(this)'></select></td><td><input type='text' class='countryCode form-control form-control-sm' name='countryCode' size='3' readonly/></td><td><div class='input-group input-group-sm'><input type='text' class='hsCode form-control form-control-sm' name='hsCode' ondblclick='openHSCode(this)' size='8' placeholder='Search...'/><button type='button' class='btn btn-outline-secondary' tabindex='-1' onclick='openHSCode(this.previousElementSibling)'><i class='bi bi-search'></i></button></div></td><td><input type='text' class='subCode form-control form-control-sm' name='subCode' size='8' value=''/></td><td><input type='text' class='goodsDescription form-control form-control-sm' name='goodsDescription' size='100' value=''/></td><td><input type='text' class='goodsCode form-control form-control-sm' name='goodsCode' size='3' value=''/></td><td><input type='text' class='goodsUnit form-control form-control-sm' name='goodsUnit' size='1' list='goodsUnitOptions' value=''/></td><td><input type='text' class='goodsQuantity form-control form-control-sm' name='goodsQuantity' size='1' required/></td><td><input type='text' class='goodsWeight form-control form-control-sm' name='goodsWeight' size='3' required/></td><td><input type='text' class='goodsAmount form-control form-control-sm' name='goodsAmount' size='3' required/></td><td><input type='text' class='goodsCif form-control form-control-sm' name='goodsCIF' size='1' value='' oninput='calculateDuty()'/></td><td><input type='text' class='goodsDuty form-control form-control-sm' name='goodsDuty' size='1' value='' oninput='calculateDuty()'/></td><td><input type='text' class='goodsDutyAmount form-control form-control-sm' name='goodsDutyAmount' size='1' value=''/></td><td><input type='text' class='goodsLNo form-control form-control-sm' name='goodsLNo' size='1' value=''/></td><td><input type='text' class='goodsShippingMark form-control form-control-sm' name='goodsShippingMark' value='' required/></td><td><input type='text' class='goodsContainerNo form-control form-control-sm' name='goodsContainerNo' size='1' value=''/></td><td><input type='text' class='goodsInvoiceNo form-control form-control-sm' name='goodsInvoiceNo' required/></td><td><input type='text' class='goodsControl form-control form-control-sm' name='goodsControl' value=''/></td><td><input type='text' class='goodsImportDuty form-control form-control-sm' name='goodsImportDuty' size='1' value=''/></td><td><input type='text' class='goodsExciseDuty form-control form-control-sm' name='goodsExciseDuty' size='1' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitApplicationType' placeholder='e.g. Electronic' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitNo' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitExpiryDate' placeholder='YYYY-MM-DD' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitIssuedBy' value=''/></td><td class='goods-move-col'><span class='goods-drag-handle' draggable='true' ondragstart='goodsDragStart(event)' ondragend='goodsDragEnd(event)' title='Drag to reorder'><i class='bi bi-grip-vertical'></i></span></td><td class='goods-delete-col'><button type='button' class='btn btn-sm btn-danger' onclick='confirmDeleteGoodsRow(this)' title='Delete this goods row'><i class='bi bi-trash'></i></button></td>";
+        tr.innerHTML = "<th scope='row'><input type='text' class='goodsSerialNoClass form-control form-control-sm' name='goodsSerialNo' size='1' value="+x+" readonly/></th><td><input type='text' class='form-control form-control-sm' name='goodsPackageNo' size='1' value=''/></td><td><select class='goodsPackageUnit form-select form-select-sm' name='goodsPackageUnit'><option value='CTN'>CTN</option><option value='CAS'>CAS</option><option value='PCS'>PCS</option><option value='UNT'>UNT</option><option value='BTL'>BTL</option><option value='LOT'>LOT</option><option value='SET'>SET</option></select></td><td><select class='countryOrigin form-select form-select-sm' name='countryOrigin' onchange='fillGoodsCountryCode(this)'></select></td><td><input type='text' class='countryCode form-control form-control-sm' name='countryCode' size='3' readonly/></td><td><div class='input-group input-group-sm'><input type='text' class='hsCode form-control form-control-sm' name='hsCode' ondblclick='openHSCode(this)' size='8' placeholder='Search...'/><button type='button' class='btn btn-outline-secondary' tabindex='-1' onclick='openHSCode(this.previousElementSibling)'><i class='bi bi-search'></i></button></div></td><td><input type='text' class='subCode form-control form-control-sm' name='subCode' size='8' value=''/></td><td><input type='text' class='goodsDescription form-control form-control-sm' name='goodsDescription' size='100' value=''/></td><td><input type='text' class='goodsCode form-control form-control-sm' name='goodsCode' size='3' value=''/></td><td><input type='text' class='goodsUnit form-control form-control-sm' name='goodsUnit' size='1' list='goodsUnitOptions' value=''/></td><td><input type='text' class='goodsQuantity form-control form-control-sm' name='goodsQuantity' size='1' oninput='syncGoodsPackageNo(this)' required/></td><td><input type='text' class='goodsWeight form-control form-control-sm' name='goodsWeight' size='3' required/></td><td><input type='text' class='goodsAmount form-control form-control-sm' name='goodsAmount' size='3' onchange='calculateCif()' required/></td><td><input type='text' class='goodsCif form-control form-control-sm' name='goodsCIF' size='1' value='' oninput='calculateDuty()'/></td><td><input type='text' class='goodsDuty form-control form-control-sm' name='goodsDuty' size='1' value='' oninput='calculateDuty()'/></td><td><input type='text' class='goodsDutyAmount form-control form-control-sm' name='goodsDutyAmount' size='1' value=''/></td><td><input type='text' class='goodsLNo form-control form-control-sm' name='goodsLNo' size='1' value=''/></td><td><input type='text' class='goodsShippingMark form-control form-control-sm' name='goodsShippingMark' value='' required/></td><td><input type='text' class='goodsContainerNo form-control form-control-sm' name='goodsContainerNo' size='1' value=''/></td><td><input type='text' class='goodsInvoiceNo form-control form-control-sm' name='goodsInvoiceNo' list='goodsInvoiceNoOptions' required/></td><td><input type='text' class='goodsControl form-control form-control-sm' name='goodsControl' value=''/></td><td><input type='text' class='goodsImportDuty form-control form-control-sm' name='goodsImportDuty' size='1' value=''/></td><td><input type='text' class='goodsExciseDuty form-control form-control-sm' name='goodsExciseDuty' size='1' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitApplicationType' placeholder='e.g. Electronic' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitNo' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitExpiryDate' placeholder='YYYY-MM-DD' value=''/></td><td><input type='text' class='form-control form-control-sm' name='permitIssuedBy' value=''/></td><td class='goods-move-col'><span class='goods-drag-handle' draggable='true' ondragstart='goodsDragStart(event)' ondragend='goodsDragEnd(event)' title='Drag to reorder'><i class='bi bi-grip-vertical'></i></span></td><td class='goods-delete-col'><button type='button' class='btn btn-sm btn-danger' onclick='confirmDeleteGoodsRow(this)' title='Delete this goods row'><i class='bi bi-trash'></i></button></td>";
 
         addRow.appendChild(tr);
 
@@ -1394,6 +1397,38 @@
         }
         //shipping mark always follows the declaration-level field, for every row
         autoShippingMark();
+        //fills Invoice No from the Invoice section when there's only one invoice to pick from
+        syncGoodsInvoiceNo();
+    }
+
+    //No Package is kept equal to Qty as you type, since BDNSW always expects them to match
+    function syncGoodsPackageNo(el) {
+        var row = el.closest('tr');
+        var pkg = row ? row.querySelector("input[name='goodsPackageNo']") : null;
+        if (pkg) pkg.value = el.value;
+    }
+
+    //Auto-fills each goods row's Invoice No only when there is exactly one invoice (so we never
+    //guess wrong with multiple invoices); otherwise offers all current invoice numbers as suggestions.
+    function syncGoodsInvoiceNo() {
+        var invoiceNoEls = document.getElementsByClassName('invoiceNo');
+        var values = [];
+        for (var i = 0; i < invoiceNoEls.length; i++) {
+            var v = (invoiceNoEls[i].value || '').trim();
+            if (v && values.indexOf(v) === -1) values.push(v);
+        }
+        var datalist = document.getElementById('goodsInvoiceNoOptions');
+        if (datalist) {
+            datalist.innerHTML = values.map(function (v) {
+                return "<option value='" + v + "'></option>";
+            }).join('');
+        }
+        if (values.length === 1) {
+            var goodsInvoiceEls = document.getElementsByClassName('goodsInvoiceNo');
+            for (var j = 0; j < goodsInvoiceEls.length; j++) {
+                if (!goodsInvoiceEls[j].value) goodsInvoiceEls[j].value = values[0];
+            }
+        }
     }
 
     function renumberGoodsSerials() {
@@ -1468,9 +1503,10 @@
     function addInvoice() {
         var addRow = document.querySelector("#invoiceTable tbody");
         var tr = document.createElement('tr');
-        tr.innerHTML = "<td><input type='text' class='invoiceNo form-control form-control-sm' name='invoiceNo' value=''/></td><td><input type='date' class='form-control form-control-sm' name='invoiceDate' value=''/></td><td><input type='text' class='invoiceTerm form-control form-control-sm' name='invoiceTerm' value='' readonly/></td><td><input type='text' class='invoiceCCY form-control form-control-sm' name='invoiceCCY' value='' readonly/></td><td><input type='text' class='invoiceAmount form-control form-control-sm' name='invoiceAmount' value=''/></td><td><input type='text' class='invoiceFreightCCY form-control form-control-sm' name='invoiceFreightCCY' value='' readonly/></td><td><input type='text' class='invoiceFreightAmount form-control form-control-sm' name='invoiceFreightAmount' value='' readonly/></td><td><input type='text' class='invoiceInsuranceCCY form-control form-control-sm' name='invoiceInsuranceCCY' value='' readonly/></td><td><input type='text' class='invoiceInsuranceAmount form-control form-control-sm' name='invoiceInsuranceAmount' value='' readonly/></td><td><input type='text' class='invoiceOtherCharges form-control form-control-sm' name='invoiceOtherCharges' value='' readonly/></td><td class='goods-move-col'><span class='goods-drag-handle' draggable='true' ondragstart='invoiceDragStart(event)' ondragend='invoiceDragEnd(event)' title='Drag to reorder'><i class='bi bi-grip-vertical'></i></span></td><td class='goods-delete-col'><button type='button' class='btn btn-sm btn-danger' onclick='confirmDeleteInvoiceRow(this)' title='Delete this invoice row'><i class='bi bi-trash'></i></button></td>";
+        tr.innerHTML = "<td><input type='text' class='invoiceNo form-control form-control-sm' name='invoiceNo' value='' oninput='syncGoodsInvoiceNo()'/></td><td><input type='date' class='form-control form-control-sm' name='invoiceDate' value=''/></td><td><input type='text' class='invoiceTerm form-control form-control-sm' name='invoiceTerm' value='' readonly/></td><td><input type='text' class='invoiceCCY form-control form-control-sm' name='invoiceCCY' value='' readonly/></td><td><input type='text' class='invoiceAmount form-control form-control-sm' name='invoiceAmount' value=''/></td><td><input type='text' class='invoiceFreightCCY form-control form-control-sm' name='invoiceFreightCCY' value='' readonly/></td><td><input type='text' class='invoiceFreightAmount form-control form-control-sm' name='invoiceFreightAmount' value='' readonly/></td><td><input type='text' class='invoiceInsuranceCCY form-control form-control-sm' name='invoiceInsuranceCCY' value='' readonly/></td><td><input type='text' class='invoiceInsuranceAmount form-control form-control-sm' name='invoiceInsuranceAmount' value='' readonly/></td><td><input type='text' class='invoiceOtherCharges form-control form-control-sm' name='invoiceOtherCharges' value='' readonly/></td><td class='goods-move-col'><span class='goods-drag-handle' draggable='true' ondragstart='invoiceDragStart(event)' ondragend='invoiceDragEnd(event)' title='Drag to reorder'><i class='bi bi-grip-vertical'></i></span></td><td class='goods-delete-col'><button type='button' class='btn btn-sm btn-danger' onclick='confirmDeleteInvoiceRow(this)' title='Delete this invoice row'><i class='bi bi-trash'></i></button></td>";
 
         addRow.appendChild(tr);
+        syncGoodsInvoiceNo();
     }
 
     function confirmDeleteInvoiceRow(btn) {
