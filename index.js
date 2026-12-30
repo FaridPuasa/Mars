@@ -1367,7 +1367,8 @@ app.get("/downloadXML/:id/:invoice", requireLogin, async (req, res) => {
     var root = generalNode
         .ele('vesselFlightVehicleNo').txt(declaration3.Transport.vesselNo).up()
         .ele('vesselName').txt(declaration3.Transport.vesselName).up()
-        .ele('vesselFlightArrivalDate').txt(declaration3.Transport.arrivalDate).up();
+        .ele('vesselFlightArrivalDate').txt(declaration3.Transport.arrivalDate).up()
+        .ele('vesselFlightDepartDate').txt(declaration3.departureDate || '').up();
 
     var hasContainers = declaration3.Containers && declaration3.Containers.length > 0;
     if (hasContainers) {
@@ -1469,7 +1470,8 @@ app.get("/downloadXML/:id/:invoice", requireLogin, async (req, res) => {
     var root = generalNode
         .ele('vesselFlightVehicleNo').txt(declaration3.Transport.vesselNo).up()
         .ele('vesselName').txt(declaration3.Transport.vesselName).up()
-        .ele('vesselFlightArrivalDate').txt(declaration3.Transport.arrivalDate).up();
+        .ele('vesselFlightArrivalDate').txt(declaration3.Transport.arrivalDate).up()
+        .ele('vesselFlightDepartDate').txt(declaration3.departureDate || '').up();
 
     var hasContainers = declaration3.Containers && declaration3.Containers.length > 0;
     if (hasContainers) {
