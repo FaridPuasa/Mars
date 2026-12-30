@@ -7,7 +7,6 @@
         <div class = "row align-items-start">
             <div class="col-12 mars-declaration-wrapper">
 
-    <h3>Edit Declaration</h3>
     <form id ="recordsEdit" action = "/recordsEdit" method="POST">
 
         <!-- PAGE 1 -->
@@ -1040,6 +1039,9 @@
             <datalist id="goodsInvoiceNoOptions"></datalist>
             <!-- suggestions for Container No - refreshed from the Container Details section -->
             <datalist id="goodsContainerNoOptions"></datalist>
+            <!-- this table has far more columns than fit on screen at once, and the sticky
+                 Move/Delete buttons can look like the table's edge even when it isn't -->
+            <p class="small text-muted mb-1"><i class="bi bi-arrow-left-right"></i> Scroll right for more fields - CIF, Duty, Shipping Mark, Invoice No, Permit details and more</p>
             <div class="table-responsive" style="max-height:600px;">
                 <table id="goodsTable" class="table table-striped table-bordered">
                     <thead>
@@ -1174,7 +1176,7 @@
         </div>
 
     <div class="d-flex justify-content-end mt-3 mb-4">
-      <button type="submit" class="btn btn-danger btn-lg" onclick="clicked(event)">Save Changes</button>
+      <button type="submit" class="btn btn-mars-blue btn-lg" onclick="clicked(event)">Save Changes</button>
     </div>
     </form>
     
