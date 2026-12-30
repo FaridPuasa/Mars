@@ -200,7 +200,10 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
     background: var(--mars-surface);
     border: 1px solid var(--mars-border);
     border-radius: 999px;
-    padding: 0.4rem;
+    /* more horizontal than vertical padding - at this pill's tight corner radius,
+       the ends need extra room or the Previous/Next buttons look flush against
+       the curved edge */
+    padding: 0.4rem 1.1rem;
     margin-bottom: 1.25rem;
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     /* without this, justify-content-between stretches the bar to the full page
