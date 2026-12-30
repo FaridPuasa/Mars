@@ -1912,16 +1912,34 @@
 
         var localFreight = formatMoney((Number(document.getElementById('freightCharge').value) || 0) * rate);
 
-        //get amount of Goods that has duty
-        var dutiableGoods = 0;
+        //a good counts as having a real duty only if the rate is an actual positive number -
+        //HS code lookups often leave "Nil", "0" or blank in these fields, none of which are
+        //a real charge, matching how BDNSW itself groups goods in the Remarks line
+        function hasRealDuty(value) {
+            var v = (value || '').trim();
+            if (v === '' || v.toUpperCase() === 'NIL') return false;
+            var num = Number(v.replace(/%/g, '').trim());
+            return !isNaN(num) && num !== 0;
+        }
+
+        //BDNSW's own Remarks line splits goods into up to three independent groups -
+        //NON-DUTIABLE, DUTIABLE-IMPORT and DUTIABLE-EXCISE - any combination of which can
+        //appear together; a good with an excise duty is counted there even if it also has
+        //an import duty, since that's the group that matches its Duty/Duty Amount columns
         var nondutiableGoods = 0;
-        var goodsDutyEls = document.getElementsByClassName('goodsDuty');
+        var dutiableImportGoods = 0;
+        var dutiableExciseGoods = 0;
+        var goodsImportDutyEls = document.getElementsByClassName('goodsImportDuty');
+        var goodsExciseDutyEls = document.getElementsByClassName('goodsExciseDuty');
         var goodsAmountEls = document.getElementsByClassName('goodsAmount');
         for(var ia = 0; ia < goodsAmountEls.length; ia++){
-            if(goodsDutyEls[ia].value === ''){
-                nondutiableGoods = nondutiableGoods + (Number(goodsAmountEls[ia].value) || 0);
+            var amt = Number(goodsAmountEls[ia].value) || 0;
+            if (hasRealDuty(goodsExciseDutyEls[ia] && goodsExciseDutyEls[ia].value)) {
+                dutiableExciseGoods = dutiableExciseGoods + amt;
+            } else if (hasRealDuty(goodsImportDutyEls[ia] && goodsImportDutyEls[ia].value)) {
+                dutiableImportGoods = dutiableImportGoods + amt;
             } else {
-                dutiableGoods = dutiableGoods + (Number(goodsAmountEls[ia].value) || 0);
+                nondutiableGoods = nondutiableGoods + amt;
             }
         }
 
@@ -1931,16 +1949,11 @@
                 : invoiceCcy + " " + formatMoney(amount) + " BND " + formatMoney(amount * rate);
         }
 
-        var inBracket;
-        if(nondutiableGoods !== 0 && dutiableGoods !== 0){
-            inBracket = " ( NON-DUTIABLE " + ccyAmount(nondutiableGoods) + " DUTIABLE-EXCISE " + ccyAmount(dutiableGoods) + " )";
-        }
-        else if(nondutiableGoods === 0){
-            inBracket = " ( DUTIABLE-EXCISE " + ccyAmount(dutiableGoods) + " )";
-        }
-        else{
-            inBracket = " ( NON-DUTIABLE " + ccyAmount(nondutiableGoods) + " )";
-        }
+        var bracketParts = [];
+        if (nondutiableGoods !== 0) bracketParts.push("NON-DUTIABLE " + ccyAmount(nondutiableGoods));
+        if (dutiableImportGoods !== 0) bracketParts.push("DUTIABLE-IMPORT " + ccyAmount(dutiableImportGoods));
+        if (dutiableExciseGoods !== 0) bracketParts.push("DUTIABLE-EXCISE " + ccyAmount(dutiableExciseGoods));
+        var inBracket = bracketParts.length ? (" ( " + bracketParts.join(" ") + " )") : "";
 
         var otherCharges = Number(document.getElementById('otherCharges').value) || 0;
         var otherChargesPart = otherCharges > 0 ? (" OTHER CHARGES B$" + formatMoney(otherCharges)) : "";
