@@ -1287,7 +1287,6 @@
     onload=autoCodePrevProcedure();
     onload=autoCodeDutiable();
     onload=autoCodeClearance();
-    onload=autoCodePortEntry();
     onload=autoShippingMark();
     onload=autoImporterIdReg();
     onload=syncGoodsInvoiceNo();
@@ -1970,6 +1969,10 @@
             document.getElementById("portOfEntryCode").value = BRUNEI_STATION_CODES[selected];
         }
     }
+    //run only now - BRUNEI_STATION_CODES above isn't assigned until this point in the
+    //script runs, so calling this any earlier throws and halts every onload after it,
+    //including the page's own wizard-page initialization
+    onload=autoCodePortEntry();
 
     function autoImporterIdReg() {
         var importerTRDR1 = document.getElementById('importerTRDR1');
