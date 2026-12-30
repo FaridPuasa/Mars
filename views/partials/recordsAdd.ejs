@@ -28,11 +28,12 @@
                     <div>
                     <!--CEPT Option Normal/Cept-->
                     <label for="date">CEPT:</label>
-                    <select name="cept" id="cept">
+                    <select name="cept" id="cept" onchange="toggleCeptDetails()">
                         <option value="normal">Normal</option>
                         <option value="cept">CEPT</option>
                     </select>
                     </div>
+                    <div id="ceptDetailsGroup" style="display:none">
                     <div>
                     <label for="ceptFormNo">CEPT Form No:</label>
                     <input type="text" id="ceptFormNo" name="ceptFormNo" size="30"/>
@@ -41,6 +42,7 @@
                     <label for="ceptDate">CEPT Date:</label>
                     <input type="date" id="ceptDate" name="ceptDate" size="30"/>
                     </div>
+                    </div>
                 </div>
                 <div class="card mars-card border-0 shadow-sm mb-3">
                   <div class="mars-card-header">Procedure</div>
@@ -48,7 +50,7 @@
                     <div class="row g-3">
                       <div class="col-md-8">
                         <label class="form-label">Customs Procedure <span class="text-danger">*</span></label>
-                        <select name="customsProcedure" id="customsProcedure" class="form-select" onchange="autoCodeCustomProcedure()">
+                        <select name="customsProcedure" id="customsProcedure" class="form-select" onchange="autoCodeCustomProcedure(); toggleProcedureCards();">
                             <optgroup label="-">
                                 <!--code 05--><option value="IMP">IMPORT</option>
                                 <!--code 07--><option value="REIMP">RE-IMPORT</option>
@@ -484,7 +486,8 @@
         <div class="declarationPage">
             <div class="row">
                 <div class="col leftcolumn">
-                    <div class="card mars-card border-0 shadow-sm mb-3">
+                    <!-- only relevant for the Temporary Import / Temporary Import (Extension) procedures -->
+                    <div class="card mars-card border-0 shadow-sm mb-3" id="tempImportCard" style="display:none">
                       <div class="mars-card-header">For Temporary Import</div>
                         <div class="card-body">
                         <div class="row g-3">
@@ -526,7 +529,8 @@
                       </div>
                     </div>
 
-                    <div class="card mars-card border-0 shadow-sm mb-3">
+                    <!-- only relevant for the Transit / Bonded Movement of Goods procedures -->
+                    <div class="card mars-card border-0 shadow-sm mb-3" id="transitCard" style="display:none">
                       <div class="mars-card-header">For Transit</div>
                         <div class="card-body">
                         <div class="row g-3">
@@ -580,7 +584,8 @@
                 </div>
                 <!-- end left col-->
                 <div class="col rightcolumn">
-                    <div class="card mars-card border-0 shadow-sm mb-3">
+                    <!-- only relevant alongside the Temporary Import or Transit cards above -->
+                    <div class="card mars-card border-0 shadow-sm mb-3" id="securityDepositCard" style="display:none">
                       <div class="mars-card-header">Security Deposit<span class="mars-card-subtitle">(For Transit &amp; Temporary Import Only)</span></div>
                         <div class="card-body">
                         <div class="row g-3">
@@ -1289,6 +1294,8 @@
     }
     //GOODS;
     onload=addGoods();
+    onload=toggleProcedureCards();
+    onload=toggleCeptDetails();
 
     function addGoods() {
         var x = document.getElementsByClassName("goodsSerialNoClass").length + 1;
@@ -1668,6 +1675,23 @@
         else if((document.getElementById("customsProcedure").value)==="EXPFROMBOND"){
             document.getElementById("customsProcedureCode").value = "14";
         }
+    }
+
+    //Keeps the Temporary Import / Transit / Security Deposit cards out of the way for the
+    //overwhelming common case (plain Import), only showing each when the selected Customs
+    //Procedure actually needs it - none of their fields are required, so hiding them never
+    //blocks submission.
+    function toggleProcedureCards() {
+        var procedure = document.getElementById("customsProcedure").value;
+        var needsTempImport = (procedure === "TEMPIMP" || procedure === "TEMPIMPEXT");
+        var needsTransit = (procedure === "TRANSIT" || procedure === "BONDEDMOVGOODS");
+        document.getElementById("tempImportCard").style.display = needsTempImport ? "" : "none";
+        document.getElementById("transitCard").style.display = needsTransit ? "" : "none";
+        document.getElementById("securityDepositCard").style.display = (needsTempImport || needsTransit) ? "" : "none";
+    }
+
+    function toggleCeptDetails() {
+        document.getElementById("ceptDetailsGroup").style.display = document.getElementById("cept").value === "cept" ? "" : "none";
     }
 
     function autoCodePrevProcedure() {
