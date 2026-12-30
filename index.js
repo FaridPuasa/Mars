@@ -1296,9 +1296,11 @@ app.get("/downloadXML/:id/:invoice", requireLogin, async (req, res) => {
     goodsEntry = goodsEntry + ".ele('goodsSerialNo').txt(declaration3.Goods[" +i+ "].goodsSerialNo).up() "
   }
 
-  //indicators reflect the user's actual form selections (previously hardcoded to 'N',
-  //which silently dropped the dutiableIndicator/cept/dutyExem choices from the submission)
-  var dutiableIndicatorValue = declaration3.Procedure.dutiableIndicator || 'N';
+  //dutiableIndicator is unrelated to the form's "Mode of Transport" field (which this app's
+  //own dutiableIndicator/dutiableIndicatorCode fields actually hold, feeding transportMode
+  //below) - every one of 37 real accepted BDNSW submissions checked shows "N" here regardless
+  //of transport mode, so it's hardcoded rather than reusing that selection
+  var dutiableIndicatorValue = 'N';
   var ceptSchemeIndicatorValue = declaration3.cept === 'cept' ? 'Y' : 'N';
   var dutyExemptIndicatorValue = declaration3.SupportingDocuments.dutyExem === 'Y' ? 'Y' : 'N';
   var hasOverseasTrader = !!(declaration3.Exporter && declaration3.Exporter.exporterName);

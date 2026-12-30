@@ -52,7 +52,7 @@
                     <div class="card-body">
                     <div class="row g-3">
                       <div class="col-md-8">
-                        <label class="form-label">Custom Procedure <span class="text-danger">*</span></label>
+                        <label class="form-label">Customs Procedure <span class="text-danger">*</span></label>
                         <select name="customsProcedure" id="customsProcedure" class="form-select" onchange="autoCodeCustomProcedure()">
                             <optgroup label="-">
                                 <!--code 05--><option value="IMP" <%= declaration3.Procedure.customsProcedure==='IMP' ? 'selected' : '' %>>IMPORT</option>
@@ -77,7 +77,7 @@
                         <input type="text" id="customsProcedureCode" name="customsProcedureCode" class="form-control" value="05"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Prev Procedure</label>
+                        <label class="form-label">Previous Procedure</label>
                         <select name="prevProcedure" id="prevProcedure" class="form-select" onchange="autoCodePrevProcedure()">
                                 <option value=""></option>
                             <optgroup label="-">
@@ -103,12 +103,12 @@
                         <input type="text" id="prevProcedureCode" name="prevProcedureCode" class="form-control"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Dutiable Indicator <span class="text-danger">*</span></label>
+                        <label class="form-label">Transport Mode <span class="text-danger">*</span></label>
                         <select name="dutiableIndicator" id="dutiableIndicator" class="form-select" onchange="autoCodeDutiable()">
                             <!--code A--><option value="A" <%= declaration3.Procedure.dutiableIndicatorCode==='A' ? 'selected' : '' %>>AIR</option>
-                            <!--code B--><option value="N" <%= declaration3.Procedure.dutiableIndicatorCode==='N' ? 'selected' : '' %>>SEA</option>
-                            <!--code C--><option value="L" <%= declaration3.Procedure.dutiableIndicatorCode==='L' ? 'selected' : '' %>>LAND</option>
-                            <!--code D--><option value="P" <%= declaration3.Procedure.dutiableIndicatorCode==='P' ? 'selected' : '' %>>POSTAL</option>
+                            <!--code B--><option value="N" <%= declaration3.Procedure.dutiableIndicatorCode==='B' ? 'selected' : '' %>>SEA</option>
+                            <!--code C--><option value="L" <%= declaration3.Procedure.dutiableIndicatorCode==='C' ? 'selected' : '' %>>LAND</option>
+                            <!--code D--><option value="P" <%= declaration3.Procedure.dutiableIndicatorCode==='D' ? 'selected' : '' %>>POSTAL</option>
                         </select>
                       </div>
                       <div class="col-md-4">
@@ -152,7 +152,7 @@
                 </div>
 
                 <div class="card mars-card border-0 shadow-sm mb-3">
-                  <div class="mars-card-header">Exporter / Consigner</div>
+                  <div class="mars-card-header">Exporter / Consignor</div>
                     <div class="card-body">
                     <div class="mb-3">
                       <div class="d-flex justify-content-between align-items-center">
@@ -232,8 +232,8 @@
                       <div class="col-md-4">
                         <label class="form-label">Type <span class="text-danger">*</span></label>
                         <select name="importerType" id="importerType" class="form-select" onchange="autoImporterIdReg()">
-                            <option value="TRDR" <%= declaration3.Importer.importerType==='TRDR' ? 'selected' : '' %>>TRDR</option>
-                            <option value="INDV" <%= declaration3.Importer.importerType==='INDV' ? 'selected' : '' %>>INDV</option>
+                            <option value="TRDR" <%= declaration3.Importer.importerType==='TRDR' ? 'selected' : '' %>>TRDR (Company)</option>
+                            <option value="INDV" <%= declaration3.Importer.importerType==='INDV' ? 'selected' : '' %>>INDV (Individual)</option>
                         </select>
                       </div>
                       <div class="col-md-8"></div>
@@ -246,7 +246,7 @@
                         <textarea id="importerAddress" name="importerAddress" class="form-control" rows="2" required><%= declaration3.Importer.importerAddress %></textarea>
                       </div>
                       <div class="col-md-6" id="importerTRDR2">
-                        <label class="form-label" id="importerTRDR1">Reg <span class="text-danger">*</span></label>
+                        <label class="form-label" id="importerTRDR1">Registration No <span class="text-danger">*</span></label>
                         <input type="text" id="regTraderCoyRegNo" name="regTraderCoyRegNo" class="form-control" value="<%= declaration3.Importer.regTraderCoyRegNo %>"/>
                       </div>
                       <div class="col-md-6" id="importerINDV2" style="display:none">
@@ -336,15 +336,15 @@
                         <input type="text" id="vesselName" name="vesselName" class="form-control" value="<%= declaration3.Transport.vesselName %>" required/>
                       </div>
                       <div class="col-md-6">
-                        <label class="form-label">BL/DO/AWB <span class="text-danger">*</span></label>
+                        <label class="form-label">Master Bill No. (BL/DO/AWB) <span class="text-danger">*</span></label>
                         <input type="text" id="bldoawb" name="bldoawb" class="form-control" value="<%= declaration3.Transport.bldoawb %>" required/>
                       </div>
                       <div class="col-md-6">
-                        <label class="form-label">HB/HAWB</label>
+                        <label class="form-label">House Bill No. (HB/HAWB)</label>
                         <input type="text" id="hbhawb" name="hbhawb" class="form-control" value="<%= declaration3.Transport.hbhawb %>"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Country Shipment <span class="text-danger">*</span></label>
+                        <label class="form-label">Country of Shipment <span class="text-danger">*</span></label>
                         <%
                           var countryShipmentVal = declaration3.Transport.countryShipment || "";
                           var countryShipmentMatched = iso_countrycodes.some(function(cc) { return cc.name.toLowerCase() === countryShipmentVal.toLowerCase(); });
@@ -364,7 +364,7 @@
                         <input type="text" id="countryShipmentCode" name="countryShipmentCode" class="form-control" value="<%= declaration3.Transport.countryShipmentCode %>" placeholder="Auto-filled" readonly/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Country Destination <span class="text-danger">*</span></label>
+                        <label class="form-label">Country of Destination <span class="text-danger">*</span></label>
                         <%
                           var countryDestinationVal = declaration3.Transport.countryDestination || "";
                           var countryDestinationMatched = iso_countrycodes.some(function(cc) { return cc.name.toLowerCase() === countryDestinationVal.toLowerCase(); });
@@ -413,7 +413,7 @@
                         <input type="text" id="portOfDischargeCode" name="portOfDischargeCode" class="form-control" value="<%= declaration3.Transport.portOfDischargeCode %>" placeholder="Auto-filled" readonly required/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Place Release</label>
+                        <label class="form-label">Place of Release</label>
                         <input type="text" id="placeRelease" name="placeRelease" class="form-control" value="<%= declaration3.Transport.placeRelease %>"/>
                       </div>
                       <div class="col-md-4">
@@ -421,7 +421,7 @@
                         <input type="text" id="placeReleaseCode" name="placeReleaseCode" class="form-control" value="<%= declaration3.Transport.placeReleaseCode %>"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Place Receipt</label>
+                        <label class="form-label">Place of Receipt</label>
                         <input type="text" id="placeReceipt" name="placeReceipt" class="form-control" value="<%= declaration3.Transport.placeReceipt %>"/>
                       </div>
                       <div class="col-md-4">
@@ -447,11 +447,11 @@
                         <input type="text" id="exchangeRate" name="exchangeRate" class="form-control" placeholder="Rate" value="<%= declaration3.SupportingDocuments.exchangeRate %>"/>
                       </div>
                       <div class="col-md-12">
-                        <label class="form-label">Prev Declaration No</label>
+                        <label class="form-label">Previous Declaration No</label>
                         <input type="text" id="prevDeclarationNo" name="prevDeclarationNo" class="form-control" value="<%= declaration3.SupportingDocuments.prevDeclarationNo %>"/>
                       </div>
                       <div class="col-md-4">
-                        <label class="form-label">Duty Exem</label>
+                        <label class="form-label">Duty Exemption</label>
                         <select name="dutyExem" class="form-select">
                                 <option></option>
                                 <option value="Y">Y</option>
@@ -464,7 +464,7 @@
                         <input type="text" id="letter" name="letter" class="form-control"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Port Of Exit</label>
+                        <label class="form-label">Port of Exit</label>
                         <input type="text" id="portOfExit" name="portOfExit" class="form-control" value="<%= declaration3.SupportingDocuments.portOfExit %>"/>
                       </div>
                       <div class="col-md-4">
@@ -489,36 +489,36 @@
                           <div class="col-md-8">
                             <label class="form-label">Type of Application</label>
                             <select name="typeOfApplication" class="form-select">
-                                <option value=""></option>
-                                <option value="DEM">DEM</option>
-                                <option value="TSP">TSP</option>
-                                <option value="ESH">ESH</option>
-                                <option value="LSP">LSP</option>
+                                <option value="" <%= !declaration3.TemporaryImport.typeOfApplication ? 'selected' : '' %>></option>
+                                <option value="DEM" <%= declaration3.TemporaryImport.typeOfApplication==='DEM' ? 'selected' : '' %>>DEM</option>
+                                <option value="TSP" <%= declaration3.TemporaryImport.typeOfApplication==='TSP' ? 'selected' : '' %>>TSP</option>
+                                <option value="ESH" <%= declaration3.TemporaryImport.typeOfApplication==='ESH' ? 'selected' : '' %>>ESH</option>
+                                <option value="LSP" <%= declaration3.TemporaryImport.typeOfApplication==='LSP' ? 'selected' : '' %>>LSP</option>
                             </select>
                           </div>
                           <div class="col-md-4">
-                            <label class="form-label">Granted Period (Mon)</label>
-                            <input type="text" id="grantedPeriod" name="grantedPeriod" class="form-control"/>
+                            <label class="form-label">Granted Period (Months)</label>
+                            <input type="text" id="grantedPeriod" name="grantedPeriod" class="form-control" value="<%= declaration3.TemporaryImport.grantedPeriod || '' %>"/>
                           </div>
                           <div class="col-md-6">
                             <label class="form-label">Est. Date of Export</label>
-                            <input type="date" id="estDateOfExport" name="estDateOfExport" class="form-control"/>
+                            <input type="date" id="estDateOfExport" name="estDateOfExport" class="form-control" value="<%= declaration3.TemporaryImport.estDateOfExport || '' %>"/>
                           </div>
                           <div class="col-md-6">
                             <label class="form-label">Place Export</label>
-                            <input type="text" id="placeExport" name="placeExport" class="form-control"/>
+                            <input type="text" id="placeExport" name="placeExport" class="form-control" value="<%= declaration3.TemporaryImport.placeExport || '' %>"/>
                           </div>
                           <div class="col-md-12">
                             <label class="form-label">Project Name</label>
-                            <input type="text" id="projectName" name="projectName" class="form-control"/>
+                            <input type="text" id="projectName" name="projectName" class="form-control" value="<%= declaration3.TemporaryImport.projectName || '' %>"/>
                           </div>
                           <div class="col-md-6">
                             <label class="form-label">Project Date From</label>
-                            <input type="date" id="projectDateFrom" name="projectDateFrom" class="form-control"/>
+                            <input type="date" id="projectDateFrom" name="projectDateFrom" class="form-control" value="<%= declaration3.TemporaryImport.projectDateFrom || '' %>"/>
                           </div>
                           <div class="col-md-6">
                             <label class="form-label">Project Date To</label>
-                            <input type="date" id="projectDateTo" name="projectDateTo" class="form-control"/>
+                            <input type="date" id="projectDateTo" name="projectDateTo" class="form-control" value="<%= declaration3.TemporaryImport.projectDateTo || '' %>"/>
                           </div>
                         </div>
                       </div>
@@ -531,46 +531,46 @@
                           <div class="col-md-6">
                             <label class="form-label">Mode of Transport</label>
                             <select name="modeTransport" class="form-select">
-                                <option value=""></option>
-                                <option value="L">L</option>
-                                <option value="S">S</option>
+                                <option value="" <%= !declaration3.Transit.modeTransport ? 'selected' : '' %>></option>
+                                <option value="L" <%= declaration3.Transit.modeTransport==='L' ? 'selected' : '' %>>L</option>
+                                <option value="S" <%= declaration3.Transit.modeTransport==='S' ? 'selected' : '' %>>S</option>
                             </select>
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label">Mean of Transport</label>
-                            <input type="text" id="meanTransport" name="meanTransport" class="form-control"/>
+                            <label class="form-label">Means of Transport</label>
+                            <input type="text" id="meanTransport" name="meanTransport" class="form-control" value="<%= declaration3.Transit.meanTransport || '' %>"/>
                           </div>
                           <div class="col-md-8">
-                            <label class="form-label">Office of Dept (1st Check)</label>
-                            <input type="text" id="officeDeptFirst" name="officeDeptFirst" class="form-control"/>
+                            <label class="form-label">Office of Departure (1st Checkpoint)</label>
+                            <input type="text" id="officeDeptFirst" name="officeDeptFirst" class="form-control" value="<%= declaration3.Transit.officeDeptFirst || '' %>"/>
                           </div>
                           <div class="col-md-4">
                             <label class="form-label">Code</label>
-                            <input type="text" id="officeDeptFirstCode" name="officeDeptFirstCode" class="form-control"/>
+                            <input type="text" id="officeDeptFirstCode" name="officeDeptFirstCode" class="form-control" value="<%= declaration3.Transit.officeDeptFirstCode || '' %>"/>
                           </div>
                           <div class="col-md-8">
-                            <label class="form-label">Office of Dept (Last)</label>
-                            <input type="text" id="officeDeptLast" name="officeDeptLast" class="form-control"/>
+                            <label class="form-label">Office of Departure (Last Checkpoint)</label>
+                            <input type="text" id="officeDeptLast" name="officeDeptLast" class="form-control" value="<%= declaration3.Transit.officeDeptLast || '' %>"/>
                           </div>
                           <div class="col-md-4">
                             <label class="form-label">Code</label>
-                            <input type="text" id="officeDeptLastCode" name="officeDeptLastCode" class="form-control"/>
+                            <input type="text" id="officeDeptLastCode" name="officeDeptLastCode" class="form-control" value="<%= declaration3.Transit.officeDeptLastCode || '' %>"/>
                           </div>
                           <div class="col-md-8">
-                            <label class="form-label">Office of Dept (2nd Check)</label>
-                            <input type="text" id="officeDeptSecond" name="officeDeptSecond" class="form-control"/>
+                            <label class="form-label">Office of Departure (2nd Checkpoint)</label>
+                            <input type="text" id="officeDeptSecond" name="officeDeptSecond" class="form-control" value="<%= declaration3.Transit.officeDeptSecond || '' %>"/>
                           </div>
                           <div class="col-md-4">
                             <label class="form-label">Code</label>
-                            <input type="text" id="officeDeptSecondCode" name="officeDeptSecondCode" class="form-control"/>
+                            <input type="text" id="officeDeptSecondCode" name="officeDeptSecondCode" class="form-control" value="<%= declaration3.Transit.officeDeptSecondCode || '' %>"/>
                           </div>
                           <div class="col-md-8">
-                            <label class="form-label">Office of Dept (3rd Check)</label>
-                            <input type="text" id="officeDeptThird" name="officeDeptThird" class="form-control"/>
+                            <label class="form-label">Office of Departure (3rd Checkpoint)</label>
+                            <input type="text" id="officeDeptThird" name="officeDeptThird" class="form-control" value="<%= declaration3.Transit.officeDeptThird || '' %>"/>
                           </div>
                           <div class="col-md-4">
                             <label class="form-label">Code</label>
-                            <input type="text" id="officeDeptThirdCode" name="officeDeptThirdCode" class="form-control"/>
+                            <input type="text" id="officeDeptThirdCode" name="officeDeptThirdCode" class="form-control" value="<%= declaration3.Transit.officeDeptThirdCode || '' %>"/>
                           </div>
                         </div>
                       </div>
@@ -585,31 +585,31 @@
                           <div class="col-md-8">
                             <label class="form-label">Type of Deposit</label>
                             <select name="depositType" class="form-select">
-                                <option value=""></option>
-                                <option value="Cash">CASH</option>
-                                <option value="Cheque">CHEQUE</option>
-                                <option value="Bank Guarantee">BANK GUARANTEE</option>
+                                <option value="" <%= !declaration3.SecurityDeposit.depositType ? 'selected' : '' %>></option>
+                                <option value="Cash" <%= declaration3.SecurityDeposit.depositType==='Cash' ? 'selected' : '' %>>CASH</option>
+                                <option value="Cheque" <%= declaration3.SecurityDeposit.depositType==='Cheque' ? 'selected' : '' %>>CHEQUE</option>
+                                <option value="Bank Guarantee" <%= declaration3.SecurityDeposit.depositType==='Bank Guarantee' ? 'selected' : '' %>>BANK GUARANTEE</option>
                             </select>
                           </div>
                           <div class="col-md-4">
                             <label class="form-label">Amount</label>
-                            <input type="text" id="depositAmount" name="depositAmount" class="form-control"/>
+                            <input type="text" id="depositAmount" name="depositAmount" class="form-control" value="<%= declaration3.SecurityDeposit.depositAmount ?? '' %>"/>
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label">Bank Guarantee Amt</label>
-                            <input type="text" id="bankGuaranteeAmount" name="bankGuaranteeAmount" class="form-control" value="0.00"/>
+                            <label class="form-label">Bank Guarantee Amount</label>
+                            <input type="text" id="bankGuaranteeAmount" name="bankGuaranteeAmount" class="form-control" value="<%= declaration3.SecurityDeposit.bankGuaranteeAmount ?? '0.00' %>"/>
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label">BG/Cheque No</label>
-                            <input type="text" id="bankGuaranteeNo" name="bankGuaranteeNo" class="form-control"/>
+                            <label class="form-label">Bank Guarantee / Cheque No</label>
+                            <input type="text" id="bankGuaranteeNo" name="bankGuaranteeNo" class="form-control" value="<%= declaration3.SecurityDeposit.bankGuaranteeNo || '' %>"/>
                           </div>
                           <div class="col-md-8">
                             <label class="form-label">Bank Name</label>
-                            <input type="text" id="bankName" name="bankName" class="form-control"/>
+                            <input type="text" id="bankName" name="bankName" class="form-control" value="<%= declaration3.SecurityDeposit.bankName || '' %>"/>
                           </div>
                           <div class="col-md-4">
                             <label class="form-label">Code</label>
-                            <input type="text" id="bankCode" name="bankCode" class="form-control"/>
+                            <input type="text" id="bankCode" name="bankCode" class="form-control" value="<%= declaration3.SecurityDeposit.bankCode || '' %>"/>
                           </div>
                         </div>
                       </div>
@@ -798,7 +798,7 @@
                             <input type="text" id="totalInvoiceAmount" name="totalInvoiceAmount" class="form-control" value="<%= (declaration3.DeclarationGoods.totalInvoiceAmount).toFixed(2) %>" onchange="calculateCif()" required/>
                           </div>
                           <div class="col-md-4">
-                            <label class="form-label">CCY</label>
+                            <label class="form-label">Currency</label>
                             <select id="invoiceCurrency" name="invoiceCurrency" class="form-select" required>
                                 <option value=""></option>
                                 <option value="BND" <%= declaration3.DeclarationGoods.invoiceCurrency==='BND' ? 'selected' : '' %>>BND</option>
@@ -812,14 +812,14 @@
                             </select>
                           </div>
                           <div class="col-md-4">
-                            <label class="form-label">Rate</label>
+                            <label class="form-label">Exch. Rate (to BND)</label>
                             <input type="text" id="invoiceRate" name="invoiceRate" class="form-control" value="<%= declaration3.DeclarationGoods.invoiceRate %>"/>
                           </div>
                           <div class="col-md-3">
                             <label class="form-label">Insurance Type</label>
                             <select id="invoiceInsuranceType" name="invoiceInsuranceType" class="form-select">
-                                    <option value="F" <%= declaration3.DeclarationGoods.invoiceInsuranceType==='F' ? 'selected' : '' %>>F</option>
-                                    <option value="P" <%= declaration3.DeclarationGoods.invoiceInsuranceType==='P' ? 'selected' : '' %>>P</option>
+                                    <option value="F" <%= declaration3.DeclarationGoods.invoiceInsuranceType==='F' ? 'selected' : '' %>>F (Flat Amount)</option>
+                                    <option value="P" <%= declaration3.DeclarationGoods.invoiceInsuranceType==='P' ? 'selected' : '' %>>P (Percentage)</option>
                             </select>
                           </div>
                           <div class="col-md-3">
@@ -827,7 +827,7 @@
                             <input type="text" id="insuranceAmount" name="insuranceAmount" class="form-control" value="<%= declaration3.DeclarationGoods.insuranceAmount %>" onchange="calculateCifPerKg()" required/>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">CCY</label>
+                            <label class="form-label">Currency</label>
                             <select id="insuranceCurrency" name="insuranceCurrency" class="form-select" required>
                                 <option value=""></option>
                                 <option value="BND" <%= declaration3.DeclarationGoods.insuranceCurrency==='BND' ? 'selected' : '' %>>BND</option>
@@ -841,14 +841,14 @@
                             </select>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">Rate</label>
+                            <label class="form-label">Exch. Rate (to BND)</label>
                             <input type="text" id="insuranceRate" name="insuranceRate" class="form-control" value="<%= declaration3.DeclarationGoods.insuranceRate %>"/>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">Freight Chg Type</label>
+                            <label class="form-label">Freight Charge Type</label>
                             <select name="freightType" class="form-select">
                                     <option value=""></option>
-                                    <option value="F" <%= declaration3.DeclarationGoods.freightType==='F' ? 'selected' : '' %>>F</option>
+                                    <option value="F" <%= declaration3.DeclarationGoods.freightType==='F' ? 'selected' : '' %>>F (Flat Amount)</option>
                             </select>
                           </div>
                           <div class="col-md-3">
@@ -856,7 +856,7 @@
                             <input type="text" id="freightCharge" name="freightCharge" class="form-control" value="<%= declaration3.DeclarationGoods.freightCharge %>" onchange="calculateCif()" required/>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">CCY</label>
+                            <label class="form-label">Currency</label>
                             <select id="freightCurrency" name="freightCurrency" class="form-select" required>
                                 <option value=""></option>
                                 <option value="BND" <%= declaration3.DeclarationGoods.freightCurrency==='BND' ? 'selected' : '' %>>BND</option>
@@ -870,7 +870,7 @@
                             </select>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">Rate</label>
+                            <label class="form-label">Exch. Rate (to BND)</label>
                             <input type="text" id="freightRate" name="freightRate" class="form-control" value="<%= declaration3.DeclarationGoods.freightRate %>"/>
                           </div>
                           <div class="col-md-4">
@@ -878,7 +878,7 @@
                             <input type="text" id="otherCharges" name="otherCharges" class="form-control" value="<%= declaration3.DeclarationGoods.otherCharges %>" onchange="calculateCif()"/>
                           </div>
                           <div class="col-md-4">
-                            <label class="form-label">Type</label>
+                            <label class="form-label">Incoterm</label>
                             <select id="otherChargesType" name="otherChargesType" class="form-select" onchange="getOutsideValue()">
                                     <option value="CFR" <%= declaration3.DeclarationGoods.otherChargesType==='CFR' ? 'selected' : '' %>>CFR</option>
                                     <option value="CIF" <%= declaration3.DeclarationGoods.otherChargesType==='CIF' ? 'selected' : '' %>>CIF</option>
@@ -972,7 +972,7 @@
                         <div class="card-body">
                         <div class="row g-3">
                           <div class="col-md-6">
-                            <label class="form-label">Date Declare <span class="text-danger">*</span></label>
+                            <label class="form-label">Declaration Date <span class="text-danger">*</span></label>
                             <input type="date" id="declarationDate" name="declarationDate" class="form-control" value="<%= declaration3.declarationDate %>" required/>
                           </div>
                           <div class="col-md-6">

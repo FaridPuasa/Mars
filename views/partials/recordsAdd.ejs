@@ -47,7 +47,7 @@
                     <div class="card-body">
                     <div class="row g-3">
                       <div class="col-md-8">
-                        <label class="form-label">Custom Procedure <span class="text-danger">*</span></label>
+                        <label class="form-label">Customs Procedure <span class="text-danger">*</span></label>
                         <select name="customsProcedure" id="customsProcedure" class="form-select" onchange="autoCodeCustomProcedure()">
                             <optgroup label="-">
                                 <!--code 05--><option value="IMP">IMPORT</option>
@@ -72,7 +72,7 @@
                         <input type="text" id="customsProcedureCode" name="customsProcedureCode" class="form-control" value="05"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Prev Procedure</label>
+                        <label class="form-label">Previous Procedure</label>
                         <select name="prevProcedure" id="prevProcedure" class="form-select" onchange="autoCodePrevProcedure()">
                                 <option value=""></option>
                             <optgroup label="-">
@@ -98,7 +98,7 @@
                         <input type="text" id="prevProcedureCode" name="prevProcedureCode" class="form-control"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Dutiable Indicator <span class="text-danger">*</span></label>
+                        <label class="form-label">Transport Mode <span class="text-danger">*</span></label>
                         <select name="dutiableIndicator" id="dutiableIndicator" class="form-select" onchange="autoCodeDutiable()">
                             <!--code A--><option value="A">AIR</option>
                             <!--code B--><option value="N">SEA</option>
@@ -147,7 +147,7 @@
                 </div>
 
                 <div class="card mars-card border-0 shadow-sm mb-3">
-                  <div class="mars-card-header">Exporter / Consigner</div>
+                  <div class="mars-card-header">Exporter / Consignor</div>
                     <div class="card-body">
                     <div class="mb-3">
                       <div class="d-flex justify-content-between align-items-center">
@@ -220,8 +220,8 @@
                       <div class="col-md-4">
                         <label class="form-label">Type <span class="text-danger">*</span></label>
                         <select name="importerType" id="importerType" class="form-select" onchange="autoImporterIdReg()">
-                            <option value="TRDR">TRDR</option>
-                            <option value="INDV">INDV</option>
+                            <option value="TRDR">TRDR (Company)</option>
+                            <option value="INDV">INDV (Individual)</option>
                         </select>
                       </div>
                       <div class="col-md-8"></div>
@@ -234,7 +234,7 @@
                         <textarea id="importerAddress" name="importerAddress" class="form-control" rows="2" required></textarea>
                       </div>
                       <div class="col-md-6" id="importerTRDR2">
-                        <label class="form-label" id="importerTRDR1">Reg <span class="text-danger">*</span></label>
+                        <label class="form-label" id="importerTRDR1">Registration No <span class="text-danger">*</span></label>
                         <input type="text" id="regTraderCoyRegNo" name="regTraderCoyRegNo" class="form-control"/>
                       </div>
                       <div class="col-md-6" id="importerINDV2" style="display:none">
@@ -324,15 +324,15 @@
                         <input type="text" id="vesselName" name="vesselName" class="form-control" required/>
                       </div>
                       <div class="col-md-6">
-                        <label class="form-label">BL/DO/AWB <span class="text-danger">*</span></label>
+                        <label class="form-label">Master Bill No. (BL/DO/AWB) <span class="text-danger">*</span></label>
                         <input type="text" id="bldoawb" name="bldoawb" class="form-control" required/>
                       </div>
                       <div class="col-md-6">
-                        <label class="form-label">HB/HAWB</label>
+                        <label class="form-label">House Bill No. (HB/HAWB)</label>
                         <input type="text" id="hbhawb" name="hbhawb" class="form-control"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Country Shipment <span class="text-danger">*</span></label>
+                        <label class="form-label">Country of Shipment <span class="text-danger">*</span></label>
                         <select id="countryShipment" name="countryShipment" class="form-select" required onchange="fillCountryCode(this, 'countryShipmentCode')">
                             <option value=""></option>
                             <% for (var c=0; c<iso_countrycodes.length; c++) { %>
@@ -345,7 +345,7 @@
                         <input type="text" id="countryShipmentCode" name="countryShipmentCode" class="form-control" placeholder="Auto-filled" readonly/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Country Destination <span class="text-danger">*</span></label>
+                        <label class="form-label">Country of Destination <span class="text-danger">*</span></label>
                         <select id="countryDestination" name="countryDestination" class="form-select" required onchange="fillCountryCode(this, 'countryDestinationCode')">
                             <option value=""></option>
                             <% for (var c=0; c<iso_countrycodes.length; c++) { %>
@@ -402,7 +402,7 @@
                         <input type="text" id="portOfDischargeCode" name="portOfDischargeCode" class="form-control" placeholder="Auto-filled" readonly required/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Place Release</label>
+                        <label class="form-label">Place of Release</label>
                         <input type="text" id="placeRelease" name="placeRelease" class="form-control"/>
                       </div>
                       <div class="col-md-4">
@@ -410,7 +410,7 @@
                         <input type="text" id="placeReleaseCode" name="placeReleaseCode" class="form-control"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Place Receipt</label>
+                        <label class="form-label">Place of Receipt</label>
                         <input type="text" id="placeReceipt" name="placeReceipt" class="form-control"/>
                       </div>
                       <div class="col-md-4">
@@ -436,11 +436,11 @@
                         <input type="text" id="exchangeRate" name="exchangeRate" class="form-control" placeholder="Rate"/>
                       </div>
                       <div class="col-md-12">
-                        <label class="form-label">Prev Declaration No</label>
+                        <label class="form-label">Previous Declaration No</label>
                         <input type="text" id="prevDeclarationNo" name="prevDeclarationNo" class="form-control"/>
                       </div>
                       <div class="col-md-4">
-                        <label class="form-label">Duty Exem</label>
+                        <label class="form-label">Duty Exemption</label>
                         <select name="dutyExem" class="form-select">
                                 <option></option>
                                 <option value="Y">Y</option>
@@ -453,7 +453,7 @@
                         <input type="text" id="letter" name="letter" class="form-control"/>
                       </div>
                       <div class="col-md-8">
-                        <label class="form-label">Port Of Exit</label>
+                        <label class="form-label">Port of Exit</label>
                         <input type="text" id="portOfExit" name="portOfExit" class="form-control"/>
                       </div>
                       <div class="col-md-4">
@@ -486,7 +486,7 @@
                             </select>
                           </div>
                           <div class="col-md-4">
-                            <label class="form-label">Granted Period (Mon)</label>
+                            <label class="form-label">Granted Period (Months)</label>
                             <input type="text" id="grantedPeriod" name="grantedPeriod" class="form-control"/>
                           </div>
                           <div class="col-md-6">
@@ -526,11 +526,11 @@
                             </select>
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label">Mean of Transport</label>
+                            <label class="form-label">Means of Transport</label>
                             <input type="text" id="meanTransport" name="meanTransport" class="form-control"/>
                           </div>
                           <div class="col-md-8">
-                            <label class="form-label">Office of Dept (1st Check)</label>
+                            <label class="form-label">Office of Departure (1st Checkpoint)</label>
                             <input type="text" id="officeDeptFirst" name="officeDeptFirst" class="form-control"/>
                           </div>
                           <div class="col-md-4">
@@ -538,7 +538,7 @@
                             <input type="text" id="officeDeptFirstCode" name="officeDeptFirstCode" class="form-control"/>
                           </div>
                           <div class="col-md-8">
-                            <label class="form-label">Office of Dept (Last)</label>
+                            <label class="form-label">Office of Departure (Last Checkpoint)</label>
                             <input type="text" id="officeDeptLast" name="officeDeptLast" class="form-control"/>
                           </div>
                           <div class="col-md-4">
@@ -546,7 +546,7 @@
                             <input type="text" id="officeDeptLastCode" name="officeDeptLastCode" class="form-control"/>
                           </div>
                           <div class="col-md-8">
-                            <label class="form-label">Office of Dept (2nd Check)</label>
+                            <label class="form-label">Office of Departure (2nd Checkpoint)</label>
                             <input type="text" id="officeDeptSecond" name="officeDeptSecond" class="form-control"/>
                           </div>
                           <div class="col-md-4">
@@ -554,7 +554,7 @@
                             <input type="text" id="officeDeptSecondCode" name="officeDeptSecondCode" class="form-control"/>
                           </div>
                           <div class="col-md-8">
-                            <label class="form-label">Office of Dept (3rd Check)</label>
+                            <label class="form-label">Office of Departure (3rd Checkpoint)</label>
                             <input type="text" id="officeDeptThird" name="officeDeptThird" class="form-control"/>
                           </div>
                           <div class="col-md-4">
@@ -585,11 +585,11 @@
                             <input type="text" id="depositAmount" name="depositAmount" class="form-control"/>
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label">Bank Guarantee Amt</label>
+                            <label class="form-label">Bank Guarantee Amount</label>
                             <input type="text" id="bankGuaranteeAmount" name="bankGuaranteeAmount" class="form-control" value="0.00"/>
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label">BG/Cheque No</label>
+                            <label class="form-label">Bank Guarantee / Cheque No</label>
                             <input type="text" id="bankGuaranteeNo" name="bankGuaranteeNo" class="form-control"/>
                           </div>
                           <div class="col-md-8">
@@ -760,7 +760,7 @@
                             <input type="text" id="totalInvoiceAmount" name="totalInvoiceAmount" class="form-control" onchange="calculateCif()" required/>
                           </div>
                           <div class="col-md-4">
-                            <label class="form-label">CCY</label>
+                            <label class="form-label">Currency</label>
                             <select id="invoiceCurrency" name="invoiceCurrency" class="form-select" required>
                                 <option value=""></option>
                                 <option value="BND">BND</option>
@@ -774,14 +774,14 @@
                             </select>
                           </div>
                           <div class="col-md-4">
-                            <label class="form-label">Rate</label>
+                            <label class="form-label">Exch. Rate (to BND)</label>
                             <input type="text" id="invoiceRate" name="invoiceRate" class="form-control"/>
                           </div>
                           <div class="col-md-3">
                             <label class="form-label">Insurance Type</label>
                             <select id="invoiceInsuranceType" name="invoiceInsuranceType" class="form-select">
-                                    <option value="F">F</option>
-                                    <option value="P">P</option>
+                                    <option value="F">F (Flat Amount)</option>
+                                    <option value="P">P (Percentage)</option>
                             </select>
                           </div>
                           <div class="col-md-3">
@@ -789,7 +789,7 @@
                             <input type="text" id="insuranceAmount" name="insuranceAmount" class="form-control" onchange="calculateCifPerKg()" required/>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">CCY</label>
+                            <label class="form-label">Currency</label>
                             <select id="insuranceCurrency" name="insuranceCurrency" class="form-select" required>
                                 <option value=""></option>
                                 <option value="BND">BND</option>
@@ -803,14 +803,14 @@
                             </select>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">Rate</label>
+                            <label class="form-label">Exch. Rate (to BND)</label>
                             <input type="text" id="insuranceRate" name="insuranceRate" class="form-control"/>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">Freight Chg Type</label>
+                            <label class="form-label">Freight Charge Type</label>
                             <select name="freightType" class="form-select">
                                     <option value=""></option>
-                                    <option value="F">F</option>
+                                    <option value="F">F (Flat Amount)</option>
                             </select>
                           </div>
                           <div class="col-md-3">
@@ -818,7 +818,7 @@
                             <input type="text" id="freightCharge" name="freightCharge" class="form-control" onchange="calculateCif()" required/>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">CCY</label>
+                            <label class="form-label">Currency</label>
                             <select id="freightCurrency" name="freightCurrency" class="form-select" required>
                                 <option value=""></option>
                                 <option value="BND">BND</option>
@@ -832,7 +832,7 @@
                             </select>
                           </div>
                           <div class="col-md-3">
-                            <label class="form-label">Rate</label>
+                            <label class="form-label">Exch. Rate (to BND)</label>
                             <input type="text" id="freightRate" name="freightRate" class="form-control"/>
                           </div>
                           <div class="col-md-4">
@@ -840,7 +840,7 @@
                             <input type="text" id="otherCharges" name="otherCharges" class="form-control" onchange="calculateCif()"/>
                           </div>
                           <div class="col-md-4">
-                            <label class="form-label">Type</label>
+                            <label class="form-label">Incoterm</label>
                             <select id="otherChargesType" name="otherChargesType" class="form-select" onchange="getOutsideValue()">
                                     <option value="CFR">CFR</option>
                                     <option value="CIF">CIF</option>
@@ -934,7 +934,7 @@
                         <div class="card-body">
                         <div class="row g-3">
                           <div class="col-md-6">
-                            <label class="form-label">Date Declare <span class="text-danger">*</span></label>
+                            <label class="form-label">Declaration Date <span class="text-danger">*</span></label>
                             <input type="date" id="declarationDate" name="declarationDate" class="form-control" required/>
                           </div>
                           <div class="col-md-6">
