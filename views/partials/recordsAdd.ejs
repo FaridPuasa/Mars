@@ -346,16 +346,19 @@
                       </div>
                       <div class="col-md-8">
                         <label class="form-label">Country of Destination <span class="text-danger">*</span></label>
+                        <!-- defaults to Brunei - every declaration filed so far (and every real
+                             BDNSW sample checked) is an import into Brunei; still changeable
+                             for the rare export-type procedure -->
                         <select id="countryDestination" name="countryDestination" class="form-select" required onchange="fillCountryCode(this, 'countryDestinationCode')">
                             <option value=""></option>
                             <% for (var c=0; c<iso_countrycodes.length; c++) { %>
-                              <option value="<%= iso_countrycodes[c].name %>" data-code="<%= iso_countrycodes[c].alpha2 %>"><%= iso_countrycodes[c].name %></option>
+                              <option value="<%= iso_countrycodes[c].name %>" data-code="<%= iso_countrycodes[c].alpha2 %>" <%= iso_countrycodes[c].alpha2==='BN' ? 'selected' : '' %>><%= iso_countrycodes[c].name %></option>
                             <% } %>
                         </select>
                       </div>
                       <div class="col-md-4">
                         <label class="form-label">Code</label>
-                        <input type="text" id="countryDestinationCode" name="countryDestinationCode" class="form-control" placeholder="Auto-filled" readonly/>
+                        <input type="text" id="countryDestinationCode" name="countryDestinationCode" class="form-control" placeholder="Auto-filled" value="BN" readonly/>
                       </div>
                       <div class="col-md-8">
                         <label class="form-label">Port of Entry <span class="text-danger">*</span></label>
@@ -429,7 +432,17 @@
                     <div class="row g-3">
                       <div class="col-md-6">
                         <label class="form-label">Exchange Currency <span class="text-danger">*</span></label>
-                        <input type="text" id="exchangeCurrency" name="exchangeCurrency" class="form-control" placeholder="Currency"/>
+                        <select id="exchangeCurrency" name="exchangeCurrency" class="form-select" required>
+                            <option value=""></option>
+                            <option value="BND">BND</option>
+                            <option value="USD">USD</option>
+                            <option value="SGD">SGD</option>
+                            <option value="MYR">MYR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="AUD">AUD</option>
+                            <option value="NZD">NZD</option>
+                            <option value="ECU">ECU</option>
+                        </select>
                       </div>
                       <div class="col-md-6">
                         <label class="form-label">Exchange Rate <span class="text-danger">*</span></label>
@@ -935,7 +948,7 @@
                         <div class="row g-3">
                           <div class="col-md-6">
                             <label class="form-label">Declaration Date <span class="text-danger">*</span></label>
-                            <input type="date" id="declarationDate" name="declarationDate" class="form-control" required/>
+                            <input type="date" id="declarationDate" name="declarationDate" class="form-control" value="<%= todayDate %>" required/>
                           </div>
                           <div class="col-md-6">
                             <label class="form-label">Shipping Mark <span class="text-danger">*</span></label>
@@ -1910,6 +1923,17 @@
             goodsTotalCif.value = Number(goodsTotalCif.value) + Number(oneCif[aa].value);
             goodsTotalDuty.value = Number(goodsTotalDuty.value) + Number(oneDuty[aa].value);
         }
+
+        //carries the goods table's own totals into the declaration-level fields that
+        //actually get submitted, so these never need retyping by hand; still editable
+        //afterwards in case a real shipment total legitimately differs from the sum
+        document.getElementById('totalGrossWeight').value = Number(goodsTotalWeight.value).toFixed(3);
+        var onePackageNo = document.getElementsByName('goodsPackageNo');
+        var totalPackages = 0;
+        for (var bb = 0; bb < onePackageNo.length; bb++){
+            totalPackages += Number(onePackageNo[bb].value) || 0;
+        }
+        document.getElementById('totalPackagesNo').value = totalPackages;
     }
                       
     function calculateCif(){

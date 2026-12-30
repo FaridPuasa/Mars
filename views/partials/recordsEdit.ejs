@@ -440,7 +440,21 @@
                     <div class="row g-3">
                       <div class="col-md-6">
                         <label class="form-label">Exchange Currency <span class="text-danger">*</span></label>
-                        <input type="text" id="exchangeCurrency" name="exchangeCurrency" class="form-control" placeholder="Currency" value="<%= declaration3.SupportingDocuments.exchangeCurrency %>"/>
+                        <% var exchangeCurrencyKnown = ['BND','USD','SGD','MYR','GBP','AUD','NZD','ECU'].indexOf(declaration3.SupportingDocuments.exchangeCurrency) !== -1; %>
+                        <select id="exchangeCurrency" name="exchangeCurrency" class="form-select" required>
+                            <option value=""></option>
+                            <option value="BND" <%= declaration3.SupportingDocuments.exchangeCurrency==='BND' ? 'selected' : '' %>>BND</option>
+                            <option value="USD" <%= declaration3.SupportingDocuments.exchangeCurrency==='USD' ? 'selected' : '' %>>USD</option>
+                            <option value="SGD" <%= declaration3.SupportingDocuments.exchangeCurrency==='SGD' ? 'selected' : '' %>>SGD</option>
+                            <option value="MYR" <%= declaration3.SupportingDocuments.exchangeCurrency==='MYR' ? 'selected' : '' %>>MYR</option>
+                            <option value="GBP" <%= declaration3.SupportingDocuments.exchangeCurrency==='GBP' ? 'selected' : '' %>>GBP</option>
+                            <option value="AUD" <%= declaration3.SupportingDocuments.exchangeCurrency==='AUD' ? 'selected' : '' %>>AUD</option>
+                            <option value="NZD" <%= declaration3.SupportingDocuments.exchangeCurrency==='NZD' ? 'selected' : '' %>>NZD</option>
+                            <option value="ECU" <%= declaration3.SupportingDocuments.exchangeCurrency==='ECU' ? 'selected' : '' %>>ECU</option>
+                            <% if (declaration3.SupportingDocuments.exchangeCurrency && !exchangeCurrencyKnown) { %>
+                              <option value="<%= declaration3.SupportingDocuments.exchangeCurrency %>" selected><%= declaration3.SupportingDocuments.exchangeCurrency %></option>
+                            <% } %>
+                        </select>
                       </div>
                       <div class="col-md-6">
                         <label class="form-label">Exchange Rate <span class="text-danger">*</span></label>
@@ -2020,6 +2034,17 @@
             goodsTotalCif.value = (Number(goodsTotalCif.value) + Number(oneCif[aa].value)).toFixed(2);
             goodsTotalDuty.value = Number(goodsTotalDuty.value) + Number(oneDuty[aa].value);
         }
+
+        //carries the goods table's own totals into the declaration-level fields that
+        //actually get submitted, so these never need retyping by hand; still editable
+        //afterwards in case a real shipment total legitimately differs from the sum
+        document.getElementById('totalGrossWeight').value = Number(goodsTotalWeight.value).toFixed(3);
+        var onePackageNo = document.getElementsByName('goodsPackageNo');
+        var totalPackages = 0;
+        for (var bb = 0; bb < onePackageNo.length; bb++){
+            totalPackages += Number(onePackageNo[bb].value) || 0;
+        }
+        document.getElementById('totalPackagesNo').value = totalPackages;
     }
                       
     function calculateCif(){
